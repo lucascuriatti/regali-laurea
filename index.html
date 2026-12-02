@@ -251,6 +251,12 @@ p { margin: 0; }
 .row-toggle.on .tick { background: var(--laurel); border-color: var(--laurel); }
 .row-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .row-amt { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.part-row {
+  display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--laurel) 45%, var(--line)); border-radius: 12px; background: var(--laurel-soft);
+}
+.part-row .tick { background: var(--laurel); border-color: var(--laurel); }
+.part-row .tool { flex: none; }
 
 /* forms */
 input, select, textarea {
@@ -758,8 +764,10 @@ function viewGift(g) {
 /* 1) Chi partecipa */
 function tabParticipants(g) {
   const h = P(g.honoreeId);
-  const group = db.people.filter(p => !p.external && p.id !== g.honoreeId);
-  const extIn = partsOf(g).filter(p => p.external);
+  // nella lista solo chi partecipa davvero: prima il gruppo, poi gli esterni
+  const inGift = db.people.filter(p => g.participants.includes(p.id));
+  const groupIn = inGift.filter(p => !p.external), extIn = inGift.filter(p => p.external);
+  const groupOut = groupMissing(g);
   const extOther = db.people.filter(p => p.external && !g.participants.includes(p.id));
   const n = g.participants.length;
   const cost = g.chosenId ? costOf(g) : null;
@@ -769,28 +777,27 @@ function tabParticipants(g) {
     ? `<div class="callout">Dicci chi sei per segnare se partecipi.<button class="btn small" data-action="who">Chi sei?</button></div>`
     : `<div class="callout ${meIn ? 'ok' : ''}">
         <span>${meIn ? `✓ <b>Partecipi</b> al regalo di ${esc(h.name)}` : `Non sei tra i partecipanti`}</span>
-        <button class="btn small ${meIn ? 'ghost' : ''}" data-action="toggle-part" data-gift="${g.id}" data-pid="${me}">${meIn ? 'Non partecipo' : 'Partecipo anch’io'}</button>
+        <button class="btn small ${meIn ? 'ghost' : ''}" data-action="${meIn ? 'remove-part' : 'add-part'}" data-gift="${g.id}" data-pid="${me}">${meIn ? 'Non partecipo' : 'Partecipo anch’io'}</button>
       </div>`;
 
-  const row = p => {
-    const on = g.participants.includes(p.id);
-    return `<li><button class="row-toggle ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-action="toggle-part" data-gift="${g.id}" data-pid="${p.id}">
-      <span class="tick">${on ? '✓' : ''}</span>
+  const row = p => `<li class="part-row">
+      <span class="tick">✓</span>
       <span class="row-name">${esc(p.name)}${p.id === me ? ' <span class="muted">(tu)</span>' : ''}</span>
       ${isGrad(p) ? '<span class="tag grad">🎓 si laurea</span>' : ''}
       ${p.external ? '<span class="tag">esterno</span>' : ''}
-    </button></li>`;
-  };
+      <button class="tool danger" data-action="remove-part" data-gift="${g.id}" data-pid="${p.id}" aria-label="Togli ${esc(p.name)}">Togli</button>
+    </li>`;
 
   return `
   ${meBlock}
   <section class="panel">
     <div class="panel-head"><h2>Partecipanti <span class="count">${n}</span></h2>
-      <button class="btn small ghost" data-action="all-group" data-gift="${g.id}">Tutto il gruppo</button></div>
+      ${groupOut.length ? `<button class="btn small ghost" data-action="pick-group" data-gift="${g.id}">+ Dal gruppo</button>` : ''}</div>
     <p class="hint">${cost != null && n
       ? `Regalo da ${eur(cost)}: con ${n} persone sono <b>${eur(perHead(cost, n))}</b> a testa. Se cambiano i partecipanti cambia anche la quota.`
-      : 'Tocca un nome per aggiungerlo o toglierlo.'}</p>
-    <ul class="rows">${group.map(row).join('')}${extIn.map(row).join('')}</ul>
+      : 'Chi non partecipa si toglie con “Togli” e sparisce dalla lista.'}</p>
+    ${n ? `<ul class="rows">${groupIn.map(row).join('')}${extIn.map(row).join('')}</ul>`
+      : '<p class="hint" style="margin:0">Ancora nessun partecipante.</p>'}
   </section>
   <section class="panel">
     <h2>Si aggiunge qualcuno da fuori?</h2>
@@ -800,7 +807,7 @@ function tabParticipants(g) {
       <button class="btn">Aggiungi</button>
     </form>
     ${extOther.length ? `<p class="hint mt">Esterni già visti in altri regali:</p>
-      <div class="chips">${extOther.map(p => `<button class="chip add" data-action="toggle-part" data-gift="${g.id}" data-pid="${p.id}">+ ${esc(p.name)}</button>`).join('')}</div>` : ''}
+      <div class="chips">${extOther.map(p => `<button class="chip add" data-action="add-part" data-gift="${g.id}" data-pid="${p.id}">+ ${esc(p.name)}</button>`).join('')}</div>` : ''}
   </section>`;
 }
 
@@ -1416,7 +1423,7 @@ function whoModal(message) {
     <form class="stack" data-form="new-me">
       <h3 class="mini">Non sei in lista? Aggiungiti</h3>
       <div class="inline-form"><input name="name" placeholder="Il tuo nome" required maxlength="40" autocomplete="off"><button class="btn">Sono io</button></div>
-      <label class="check-line"><input type="checkbox" name="group" checked> Faccio parte del gruppo (partecipo ai regali di tutti)</label>
+      <label class="check-line"><input type="checkbox" name="group"> Faccio parte del gruppo (partecipo ai regali di tutti)</label>
     </form>`);
 }
 function requireMe(message) {
@@ -1433,8 +1440,30 @@ function removePerson(pid) {
     delete g.payment.paid[pid];
     delete g.payment.notified[pid];
     if (g.payment.payerId === pid) g.payment.payerId = null;
+    (g.cruciverba?.items || []).forEach(it => { if (it.by === pid) it.by = null; if (it.okBy === pid) it.okBy = null; });
   });
   if (me === pid) setMe(null);
+}
+// Toglie una persona da un regalo senza lasciarne traccia lì (voti, pagamenti, avvisi).
+// Un esterno che così non partecipa più a nessun regalo sparisce proprio dall'app.
+function leaveGift(g, pid) {
+  g.participants = g.participants.filter(x => x !== pid);
+  g.proposals.forEach(pr => { pr.votes = pr.votes.filter(x => x !== pid); });
+  delete g.payment.paid[pid];
+  delete g.payment.notified[pid];
+  if (g.payment.payerId === pid) g.payment.payerId = null;
+  const p = P(pid);
+  if (p && p.external && !db.gifts.some(x => x.participants.includes(pid))) removePerson(pid);
+}
+const groupMissing = g => db.people.filter(p => !p.external && p.id !== g.honoreeId && !g.participants.includes(p.id));
+function pickGroupModal(gid) {
+  const g = giftOf(gid), out = g ? groupMissing(g) : [];
+  if (!out.length) { closeModal(); return; }
+  openModal(`<h2>Aggiungi dal gruppo</h2>
+    <p class="hint">Al regalo di ${esc(nameOf(g.honoreeId))} non partecipano ancora:</p>
+    <div class="chips">${out.map(p => `<button class="chip add" data-action="add-part" data-gift="${g.id}" data-pid="${p.id}" data-modal="1">+ ${esc(p.name)}</button>`).join('')}</div>
+    <div class="btn-row end">${out.length > 1 ? `<button type="button" class="btn ghost" data-action="all-group" data-gift="${g.id}">Aggiungi tutti</button>` : ''}
+      <button type="button" class="btn" data-action="close-modal">Fatto</button></div>`);
 }
 
 function readProposal(fd) {
@@ -1469,20 +1498,38 @@ const actions = {
   },
   tab(d) { ui.tab[d.gift] = d.tab; render(); },
 
-  'toggle-part'(d) {
-    commit(() => {
-      const g = giftOf(d.gift), i = g.participants.indexOf(d.pid);
-      if (i >= 0) {
-        g.participants.splice(i, 1);
-        if (g.payment.payerId === d.pid) g.payment.payerId = null;
-      } else g.participants.push(d.pid);
-    });
+  'add-part'(d) {
+    const p = P(d.pid);
+    if (!p) return;
+    commit(() => { const g = giftOf(d.gift); if (g && P(d.pid) && !g.participants.includes(d.pid)) g.participants.push(d.pid); });
+    if (d.modal) pickGroupModal(d.gift);
+    toast(d.pid === me ? 'Partecipi anche tu 🙌' : `${p.name} aggiunto`);
   },
+  'remove-part'(d) {
+    const g = giftOf(d.gift), p = P(d.pid);
+    if (!g || !p) return;
+    const self = p.id === me;
+    const gone = p.external && !db.gifts.some(x => x.id !== g.id && x.participants.includes(p.id));
+    const run = () => {
+      commit(() => { const gg = giftOf(d.gift); if (gg) leaveGift(gg, d.pid); });
+      toast(self ? (gone ? 'Non partecipi più a nessun regalo: il tuo nome è stato tolto' : 'Non partecipi più a questo regalo')
+        : `${p.name} tolto${gone ? ' dall’app' : ''}`);
+    };
+    const payer = g.payment.payerId === p.id;
+    if (payer || g.payment.paid[p.id]) {
+      const who = self ? 'Risulta che hai' : `Risulta che ${esc(p.name)} ha`;
+      ask(self ? 'Non partecipi più?' : `Togliere ${esc(p.name)}?`,
+        `${who} già ${payer ? 'anticipato i soldi del regalo' : 'mandato la sua quota'}: togliendo${self ? 'ti' : 'lo'} questa informazione si perde.`,
+        self ? 'Non partecipo' : 'Togli', run);
+    } else run();
+  },
+  'pick-group'(d) { pickGroupModal(d.gift); },
   'all-group'(d) {
     commit(() => {
       const g = giftOf(d.gift);
-      db.people.filter(p => !p.external && p.id !== g.honoreeId && !g.participants.includes(p.id)).forEach(p => g.participants.push(p.id));
+      groupMissing(g).forEach(p => g.participants.push(p.id));
     });
+    closeModal();
     toast('Aggiunto tutto il gruppo');
   },
 

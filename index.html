@@ -359,6 +359,14 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .who:hover { border-color: var(--accent); }
 .who.on { border-color: var(--accent); background: var(--accent-soft); }
 .who small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; }
+.gift-checks { display: grid; gap: 6px; }
+.check-row {
+  display: flex; align-items: center; gap: 12px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.check-row:has(input:checked) { background: var(--laurel-soft); border-color: color-mix(in srgb, var(--laurel) 45%, var(--line)); }
+.check-row input { width: 22px; height: 22px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: var(--laurel); }
+.avatar.sm { width: 34px; height: 34px; font-size: 12.5px; }
 .toast {
   position: fixed; left: 50%; bottom: 24px; z-index: 60; width: max-content; max-width: calc(100% - 32px);
   transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
@@ -1422,10 +1430,46 @@ function whoModal(message) {
       ${esc(p.name)}${isGrad(p) ? ' 🎓' : ''}${p.external ? '<small>esterno</small>' : ''}</button>`).join('')}</div>
     <form class="stack" data-form="new-me">
       <h3 class="mini">Non sei in lista? Aggiungiti</h3>
-      <div class="inline-form"><input name="name" placeholder="Il tuo nome" required maxlength="40" autocomplete="off"><button class="btn">Sono io</button></div>
-      <label class="check-line"><input type="checkbox" name="group"> Faccio parte del gruppo (partecipo ai regali di tutti)</label>
+      <div class="inline-form"><input name="name" placeholder="Il tuo nome" required maxlength="40" autocomplete="off"><button class="btn">Avanti</button></div>
     </form>`);
 }
+// Caselle "a chi fai il regalo": una per festeggiato
+function giftChecks() {
+  return `<div class="gift-checks">${db.gifts.map(g => {
+      const h = P(g.honoreeId);
+      return `<label class="check-row"><input type="checkbox" name="g" value="${g.id}">${avatar(h, 'sm')}<span class="row-name">Regalo ${esc(h.name)}</span></label>`;
+    }).join('')}</div>
+    <div><button type="button" class="tool" data-action="check-all">Seleziona tutti</button></div>`;
+}
+function joinModal(name) {
+  openModal(`<h2>Ciao ${esc(name)}! A chi devi fare il regalo?</h2>
+    <p class="hint">Segna tutti i regali a cui partecipi (se sei del gruppo, sono tutti e ${db.gifts.length}).</p>
+    <form class="stack" data-form="new-me-gifts" data-name="${esc(name)}">
+      ${giftChecks()}
+      <div class="btn-row end">
+        <button type="button" class="btn ghost" data-action="who">‹ Indietro</button>
+        <button class="btn">Fatto</button>
+      </div>
+    </form>`);
+}
+const andList = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} e ${a[a.length - 1]}`;
+// Crea una persona nei regali scelti: chi li fa tutti è del gruppo, gli altri sono esterni.
+function readGiftChecks(fd) {
+  const ids = fd.getAll('g').filter(id => giftOf(id));
+  if (!ids.length) toast('Segna almeno un regalo');
+  return ids;
+}
+function createPerson(name, ids) {
+  const np = { id: uid(), name, external: ids.length < db.gifts.length };
+  commit(() => {
+    if (findByName(np.name)) return;
+    db.people.push({ ...np });
+    ids.forEach(id => { const g = giftOf(id); if (g && !g.participants.includes(np.id)) g.participants.push(np.id); });
+  });
+  return np;
+}
+const giftsLabel = ids => ids.length === db.gifts.length ? 'a tutti i regali'
+  : `al regalo di ${andList(ids.map(id => nameOf(giftOf(id).honoreeId)))}`;
 function requireMe(message) {
   if (me) return true;
   whoModal(message || 'Prima dicci chi sei 🙂');
@@ -1587,12 +1631,19 @@ const actions = {
   copy(d) { const g = giftOf(d.gift); copyText(d.kind === 'reminder' ? messageReminder(g) : messageSummary(g)); },
 
   'add-person'() {
-    openModal(`<h2>Aggiungi al gruppo</h2>
+    openModal(`<h2>Aggiungi una persona</h2>
       <form class="stack" data-form="add-person" style="margin-top:12px">
         <input name="name" placeholder="Nome" required maxlength="40" autocomplete="off" autofocus>
-        <label class="check-line"><input type="checkbox" name="all" checked> Partecipa a tutti i regali</label>
+        <h3 class="mini" style="margin:6px 0 0">A chi fa il regalo?</h3>
+        ${giftChecks()}
         <div class="btn-row end"><button class="btn">Aggiungi</button></div>
       </form>`);
+  },
+  'check-all'(d, el) {
+    const boxes = [...el.closest('form').querySelectorAll('input[name="g"]')];
+    const all = boxes.every(b => b.checked);
+    boxes.forEach(b => { b.checked = !all; });
+    el.textContent = all ? 'Seleziona tutti' : 'Togli tutti';
   },
   'edit-person'(d) {
     const p = P(d.pid), grad = isGrad(p);
@@ -1719,37 +1770,37 @@ const forms = {
     });
     toast(`${name} aggiunto a questo regalo`);
   },
+  // 1° passo: il nome. Se c'è già (festeggiato o già registrato) si entra con quello.
   'new-me'(fd) {
     const name = clean(fd.get('name'));
     if (!name) return;
-    let p = findByName(name);
-    if (!p) {
-      p = { id: uid(), name, external: !fd.get('group') };
-      const np = p;
-      ui.pending.add(np.id);
-      commit(() => {
-        if (findByName(np.name)) return;
-        db.people.push({ ...np });
-        if (!np.external) db.gifts.forEach(g => g.participants.push(np.id));
-      });
-    }
-    setMe(p.id);
+    const p = findByName(name);
+    if (p) { actions['set-me']({ pid: p.id }); return; }
+    joinModal(name);
+  },
+  // 2° passo: a chi fa il regalo
+  'new-me-gifts'(fd, f) {
+    const name = f.dataset.name;
+    const ids = readGiftChecks(fd);
+    if (!ids.length) return;
+    const p = findByName(name);
+    if (p) { actions['set-me']({ pid: p.id }); return; }
+    const np = createPerson(name, ids);
+    ui.pending.add(np.id);
+    setMe(np.id);
     closeModal();
     render();
-    toast(p.external ? `Ciao ${p.name}! Entra in un regalo e premi “Partecipo”` : `Ciao ${p.name}! Ti abbiamo messo in tutti i regali`);
+    toast(`Ciao ${name}! Partecipi ${giftsLabel(ids)}`);
   },
   'add-person'(fd) {
     const name = clean(fd.get('name'));
-    if (!name) return;
+    if (!name) { toast('Scrivi il nome'); return; }
     if (findByName(name)) { toast(`${name} c’è già`); return; }
-    const p = { id: uid(), name, external: false }, all = !!fd.get('all');
-    commit(() => {
-      if (findByName(name)) return;
-      db.people.push({ ...p });
-      if (all) db.gifts.forEach(g => g.participants.push(p.id));
-    });
+    const ids = readGiftChecks(fd);
+    if (!ids.length) return;
+    createPerson(name, ids);
     closeModal();
-    toast(`${name} aggiunto al gruppo`);
+    toast(`${name} partecipa ${giftsLabel(ids)}`);
   },
   'cw-add'(fd, f) {
     if (!requireMe('Dicci chi sei, così si sa chi ha scritto la definizione')) return;
@@ -1813,6 +1864,11 @@ document.addEventListener('submit', e => {
   forms[f.dataset.form]?.(new FormData(f), f);
 });
 document.addEventListener('change', e => {
+  if (e.target.name === 'g' && e.target.form) {
+    const boxes = [...e.target.form.querySelectorAll('input[name="g"]')], btn = e.target.form.querySelector('[data-action="check-all"]');
+    if (btn) btn.textContent = boxes.every(b => b.checked) ? 'Togli tutti' : 'Seleziona tutti';
+    return;
+  }
   const el = e.target.closest('[data-change]');
   if (el) changes[el.dataset.change]?.(el);
 });

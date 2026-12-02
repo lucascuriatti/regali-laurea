@@ -190,15 +190,53 @@ p { margin: 0; }
 .gift-hero { display: flex; align-items: center; gap: 14px; }
 .gift-hero h1 { font-size: 32px; margin-bottom: 6px; }
 .gift-hero .eyebrow { margin-bottom: 2px; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 20px 0 14px; background: var(--surface-2); border-radius: 14px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; margin: 20px 0 14px; background: var(--surface-2); border-radius: 14px; }
 .step {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px 7px;
-  border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 7px;
+  border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer;
 }
 .step.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .step-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--line); color: var(--ink); }
 .step.active .step-n { background: var(--accent); color: var(--accent-ink); }
 .step-c { position: absolute; top: 5px; right: 7px; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+/* cruciverba */
+.cw-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 12px; }
+.cw-steps li { display: flex; align-items: center; gap: 6px; padding: 4px 11px 4px 4px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 600; }
+.cw-steps li span { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: var(--ink); font-size: 11px; font-weight: 700; }
+.cw-steps li.now { background: var(--accent-soft); color: var(--accent-soft-ink); }
+.cw-steps li.now span { background: var(--accent); color: var(--accent-ink); }
+.cw-steps li.done { color: var(--laurel); }
+.cw-steps li.done span { background: var(--laurel); color: var(--tick-ink); }
+.cw-intro { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+.cw-list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 10px; }
+.cw-item { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.cw-item.ok { border-color: color-mix(in srgb, var(--laurel) 45%, var(--line)); }
+.cw-item.bad { border-color: var(--gold); }
+.cw-main { flex: 1; min-width: 0; }
+.cw-clue { font-size: 15px; overflow-wrap: anywhere; }
+.cw-ans { margin-top: 4px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 700; letter-spacing: .12em; color: var(--accent); overflow-wrap: anywhere; }
+.cw-ans small { font-family: Inter, system-ui, sans-serif; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.cw-meta { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.cw-tools { display: flex; gap: 2px; margin: 6px 0 0 -9px; }
+.confirm {
+  flex: none; display: flex; flex-direction: column; align-items: center; min-width: 76px; padding: 8px 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.confirm .big-tick { font-size: 18px; line-height: 1.2; }
+.confirm.on { background: var(--laurel-soft); border-color: var(--laurel); color: var(--laurel); }
+.cw-board { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 14px 0; box-shadow: var(--shadow); }
+.cw-grid { display: block; width: 100%; height: auto; margin: 8px auto 0; }
+.cw-grid rect { fill: var(--surface); stroke: var(--ink); stroke-width: .35; }
+.cw-grid .n { font-size: 2.7px; fill: var(--muted); font-family: Inter, system-ui, sans-serif; }
+.cw-grid .l { font-size: 5.4px; font-weight: 700; fill: var(--ink); text-anchor: middle; font-family: Inter, system-ui, sans-serif; }
+.cw-clues { display: grid; gap: 16px; margin-top: 16px; }
+@media (min-width: 560px) { .cw-clues { grid-template-columns: 1fr 1fr; } }
+.cw-clues h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+.cw-clues ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; font-size: 14px; }
+.cw-clues b { display: inline-block; min-width: 24px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--accent); }
 
 /* rows / toggles */
 .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -524,7 +562,7 @@ function demoData() {
 let db = null;
 let me = null;
 try { me = localStorage.getItem(ME_KEY); } catch {}
-const ui = { tab: {}, addOpen: {}, pending: new Set() };
+const ui = { tab: {}, addOpen: {}, pending: new Set(), cwAdd: {}, cwSol: {} };
 const code = ONLINE ? groupCode() : null;
 
 function setMe(id) {
@@ -659,7 +697,7 @@ function giftCard(g) {
     <div class="gc-body">
       <div class="gc-head"><div class="gc-title">Regalo ${esc(h.name)}</div>${badge(s)}</div>
       ${body}
-      <div class="gc-meta">👥 ${plural(s.total, 'partecipante', 'partecipanti')}${me ? (joined ? ' · <span class="ok-text">ci sei</span>' : ' · non partecipi') : ''}</div>
+      <div class="gc-meta">👥 ${plural(s.total, 'partecipante', 'partecipanti')}${me ? (joined ? ' · <span class="ok-text">ci sei</span>' : ' · non partecipi') : ''}${cwSummary(g)}</div>
     </div>
     <span class="chev" aria-hidden="true">›</span>
   </a>`;
@@ -699,8 +737,10 @@ function viewGift(g) {
     ['partecipanti', 'Chi partecipa', s.total],
     ['proposte', 'Proposte', g.proposals.length],
     ['scelta', 'Regalo scelto', g.chosenId ? '✓' : ''],
+    ['cruciverba', 'Cruciverba', cwOf(g).phase === 'definitivo' ? '✓' : cwOf(g).items.length || ''],
   ];
-  const body = tab === 'partecipanti' ? tabParticipants(g) : tab === 'proposte' ? tabProposals(g) : tabChosen(g);
+  const body = tab === 'partecipanti' ? tabParticipants(g) : tab === 'proposte' ? tabProposals(g)
+    : tab === 'cruciverba' ? tabCrossword(g) : tabChosen(g);
   return `
   <a class="back" href="#/">‹ Tutti i regali</a>
   <header class="gift-hero">
@@ -709,7 +749,7 @@ function viewGift(g) {
   </header>
   <nav class="steps" role="tablist">
     ${tabs.map(([k, label, c], i) => `<button class="step ${tab === k ? 'active' : ''}" role="tab" aria-selected="${tab === k}" data-action="tab" data-gift="${g.id}" data-tab="${k}">
-      <span class="step-n">${i + 1}</span><span>${label}</span>${c !== '' ? `<span class="step-c">${c}</span>` : ''}
+      <span class="step-n">${k === 'cruciverba' ? '✎' : i + 1}</span><span>${label}</span>${c !== '' ? `<span class="step-c">${c}</span>` : ''}
     </button>`).join('')}
   </nav>
   ${body}`;
@@ -829,6 +869,370 @@ function tabProposals(g) {
   ${list.length
     ? `<ul class="proposals">${list.map(card).join('')}</ul>`
     : `<div class="empty">Ancora nessuna idea per ${esc(nameOf(g.honoreeId))}.<br>Rompi il ghiaccio! 💡</div>`}`;
+}
+
+/* =========================================================
+   4) Cruciverba
+   Fasi: raccolta → verifica → definitivo (PDF).
+   Lo schema si calcola sempre dagli stessi dati con un generatore
+   "seminato", quindi tutti i telefoni vedono lo stesso schema.
+   ========================================================= */
+const cwOf = g => g.cruciverba || { phase: 'raccolta', items: [] };
+const ensureCw = g => (g.cruciverba ??= { phase: 'raccolta', items: [] });
+const cwItem = (gid, iid) => cwOf(giftOf(gid)).items.find(i => i.id === iid);
+// "Luna di miele" → LUNADIMIELE (senza accenti, spazi e apostrofi)
+const normAnswer = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+// "Luna di miele" → "4,2,5" (vuoto se è una parola sola)
+function wordPattern(s) {
+  const parts = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^A-Za-z]+/).filter(Boolean);
+  return parts.length > 1 ? parts.map(p => p.length).join(',') : '';
+}
+function cwPreviewText(a) {
+  const w = normAnswer(a);
+  if (!w) return '';
+  const p = wordPattern(a);
+  return `Nel cruciverba: ${w} · ${w.length} lettere${p ? ` (${p})` : ''}`;
+}
+function cwSummary(g) {
+  const cw = cwOf(g), n = cw.items.length;
+  if (!n) return '';
+  if (cw.phase === 'definitivo') return ' · ✏️ cruciverba pronto';
+  if (cw.phase === 'verifica') return ` · ✏️ cruciverba in verifica (${cw.items.filter(i => i.ok).length}/${n})`;
+  return ` · ✏️ ${plural(n, 'definizione', 'definizioni')}`;
+}
+
+function mulberry32(a) {
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+const CW_MAX = 21;   // massimo 21 caselle per lato (sta bene su un A4)
+function cwTryLayout(order, rand) {
+  const cells = new Map();
+  const get = (x, y) => cells.get(x + ',' + y);
+  let minX = 0, maxX = -1, minY = 0, maxY = -1, inters = 0;
+  const placed = [];
+  const fits = (word, x, y, dir) => {
+    const dx = dir === 'h' ? 1 : 0, dy = 1 - dx;
+    if (get(x - dx, y - dy) || get(x + dx * word.length, y + dy * word.length)) return -1;
+    let n = 0;
+    for (let i = 0; i < word.length; i++) {
+      const cx = x + dx * i, cy = y + dy * i, c = get(cx, cy);
+      if (c) { if (c.ch !== word[i] || c[dir]) return -1; n++; }
+      else if (get(cx + dy, cy + dx) || get(cx - dy, cy - dx)) return -1;
+    }
+    return n;
+  };
+  const put = (w, x, y, dir) => {
+    const dx = dir === 'h' ? 1 : 0, dy = 1 - dx;
+    for (let i = 0; i < w.word.length; i++) {
+      const k = (x + dx * i) + ',' + (y + dy * i);
+      const c = cells.get(k) || { ch: w.word[i], h: false, v: false };
+      c[dir] = true;
+      cells.set(k, c);
+    }
+    minX = Math.min(minX, x); minY = Math.min(minY, y);
+    maxX = Math.max(maxX, x + dx * (w.word.length - 1)); maxY = Math.max(maxY, y + dy * (w.word.length - 1));
+    placed.push({ ...w, x, y, dir });
+  };
+  const place = w => {
+    if (!placed.length) { put(w, 0, 0, 'h'); return true; }
+    let best = null;
+    for (const [k, c] of cells) {
+      const [cx, cy] = k.split(',').map(Number);
+      for (let i = 0; i < w.word.length; i++) {
+        if (w.word[i] !== c.ch) continue;
+        for (const dir of ['h', 'v']) {
+          if (c[dir]) continue;
+          const x = dir === 'h' ? cx - i : cx, y = dir === 'h' ? cy : cy - i;
+          const n = fits(w.word, x, y, dir);
+          if (n < 1) continue;
+          const W = Math.max(maxX, dir === 'h' ? x + w.word.length - 1 : x) - Math.min(minX, x) + 1;
+          const H = Math.max(maxY, dir === 'v' ? y + w.word.length - 1 : y) - Math.min(minY, y) + 1;
+          if (W > CW_MAX || H > CW_MAX) continue;
+          const score = n * 10 - W * H * 0.15 - Math.abs(W - H) * 0.8 + rand();
+          if (!best || score > best.score) best = { x, y, dir, score, n };
+        }
+      }
+    }
+    if (!best) return false;
+    put(w, best.x, best.y, best.dir);
+    inters += best.n;
+    return true;
+  };
+  let pending = order;
+  for (let pass = 0; pass < 3 && pending.length; pass++) {
+    const next = pending.filter(w => !place(w));
+    if (next.length === pending.length) break;
+    pending = next;
+  }
+  const W = maxX - minX + 1, H = maxY - minY + 1;
+  return { cells, placed, unplaced: pending, minX, minY, W, H, score: inters * 10 - W * H * 0.15 - Math.abs(W - H) };
+}
+
+function buildCrossword(items) {
+  const words = items
+    .map(i => ({ id: i.id, clue: i.clue, word: normAnswer(i.answer), pattern: wordPattern(i.answer) }))
+    .filter(w => w.word.length >= 2)
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
+  if (!words.length) return null;
+  const rand = mulberry32(hashStr(words.map(w => w.id + w.word).join('|')));
+  let best = null;
+  for (let a = 0; a < 40; a++) {
+    const order = words.map(w => ({ w, k: w.word.length + (a ? rand() * 6 : 0) })).sort((x, y) => y.k - x.k).map(x => x.w);
+    const r = cwTryLayout(order, rand);
+    if (!best || r.placed.length > best.placed.length || (r.placed.length === best.placed.length && r.score > best.score)) best = r;
+  }
+  // numerazione classica: da sinistra a destra, dall'alto in basso
+  const placed = best.placed.map(p => ({ ...p, x: p.x - best.minX, y: p.y - best.minY }));
+  const nums = new Map();
+  [...new Set(placed.map(p => p.x + ',' + p.y))]
+    .map(k => k.split(',').map(Number))
+    .sort((a, b) => a[1] - b[1] || a[0] - b[0])
+    .forEach(([x, y], i) => nums.set(x + ',' + y, i + 1));
+  placed.forEach(p => { p.num = nums.get(p.x + ',' + p.y); });
+  const cells = [...best.cells].map(([k, c]) => {
+    const [x, y] = k.split(',').map(Number);
+    const X = x - best.minX, Y = y - best.minY;
+    return { x: X, y: Y, ch: c.ch, num: nums.get(X + ',' + Y) || 0 };
+  });
+  const byNum = (a, b) => a.num - b.num;
+  return {
+    w: best.W, h: best.H, cells,
+    across: placed.filter(p => p.dir === 'h').sort(byNum),
+    down: placed.filter(p => p.dir === 'v').sort(byNum),
+    unplaced: best.unplaced,
+  };
+}
+const layoutMemo = new Map();
+function layoutOf(g) {
+  const items = cwOf(g).items;
+  const k = items.map(i => `${i.id}\u0001${i.answer}\u0001${i.clue}`).join('\u0002');
+  if (!layoutMemo.has(k)) {
+    if (layoutMemo.size > 40) layoutMemo.clear();
+    layoutMemo.set(k, buildCrossword(items));
+  }
+  return layoutMemo.get(k);
+}
+
+function gridSvg(L, solution) {
+  const s = 10;
+  return `<svg class="cw-grid" viewBox="-1 -1 ${L.w * s + 2} ${L.h * s + 2}" style="max-width:${L.w * 34}px" role="img" aria-label="Schema del cruciverba">
+    ${L.cells.map(c => `<rect x="${c.x * s}" y="${c.y * s}" width="${s}" height="${s}"/>${c.num ? `<text class="n" x="${c.x * s + 0.8}" y="${c.y * s + 3}">${c.num}</text>` : ''}${solution ? `<text class="l" x="${c.x * s + s / 2}" y="${c.y * s + 7.6}">${c.ch}</text>` : ''}`).join('')}
+  </svg>`;
+}
+const clueLi = e => `<li><b>${e.num}.</b> ${esc(e.clue)}${e.pattern ? ` <span class="muted">(${e.pattern})</span>` : ''}</li>`;
+function cwBoard(g, L, final) {
+  const sol = ui.cwSol[g.id] ?? !final;
+  return `<section class="cw-board">
+    <div class="panel-head"><h2>${final ? 'Il cruciverba' : 'Anteprima dello schema'}</h2>
+      <button class="chip ${sol ? 'on' : ''}" data-action="cw-sol" data-gift="${g.id}" data-final="${final ? 1 : ''}">${sol ? 'Nascondi' : 'Mostra'} soluzioni</button></div>
+    <p class="hint" style="margin:0">${L.w}×${L.h} caselle · ${plural(L.across.length + L.down.length, 'parola', 'parole')} nello schema</p>
+    ${gridSvg(L, sol)}
+    ${final ? `<div class="cw-clues">
+      <div><h3>Orizzontali</h3><ol>${L.across.map(clueLi).join('')}</ol></div>
+      <div><h3>Verticali</h3><ol>${L.down.map(clueLi).join('')}</ol></div>
+    </div>` : ''}
+  </section>`;
+}
+function cwStepper(phase) {
+  const steps = [['raccolta', 'Raccolta'], ['verifica', 'Verifica'], ['definitivo', 'PDF']];
+  const at = steps.findIndex(s => s[0] === phase);
+  return `<ol class="cw-steps">${steps.map(([, label], i) =>
+    `<li class="${i < at ? 'done' : ''} ${i === at ? 'now' : ''}"><span>${i < at ? '✓' : i + 1}</span>${label}</li>`).join('')}</ol>`;
+}
+function cwFields(it) {
+  return `
+  <label class="field"><span>Definizione</span>
+    <textarea name="clue" rows="2" maxlength="200" placeholder="Es. La città dove ha studiato">${esc(it.clue)}</textarea></label>
+  <label class="field"><span>Risposta</span>
+    <input name="answer" value="${esc(it.answer)}" maxlength="40" placeholder="Es. Milano" autocomplete="off" autocorrect="off" spellcheck="false">
+    <span class="hint" data-cw-preview>${esc(cwPreviewText(it.answer))}</span></label>`;
+}
+function readCw(fd, gid, selfId) {
+  const clue = String(fd.get('clue') || '').trim().replace(/\s+/g, ' ').slice(0, 200);
+  const answer = String(fd.get('answer') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+  const w = normAnswer(answer);
+  if (clue.length < 2) { toast('Scrivi la definizione'); return null; }
+  if (w.length < 2 || w.length > 20) { toast('La risposta deve avere da 2 a 20 lettere'); return null; }
+  if (cwOf(giftOf(gid)).items.some(i => i.id !== selfId && normAnswer(i.answer) === w)) { toast(`La risposta ${w} c’è già`); return null; }
+  return { clue, answer };
+}
+
+function tabCrossword(g) {
+  const cw = cwOf(g), items = cw.items, n = items.length, phase = cw.phase;
+  const h = esc(nameOf(g.honoreeId));
+  const okCount = items.filter(i => i.ok).length;
+  const allOk = n > 0 && okCount === n;
+  const L = phase !== 'raccolta' && n ? layoutOf(g) : null;
+  const unplaced = new Set(L ? L.unplaced.map(u => u.id) : []);
+  const locked = phase === 'definitivo';
+
+  const form = `<form class="panel" data-form="cw-add" data-gift="${g.id}">
+      <h2 style="margin-bottom:12px">Nuova definizione</h2>
+      ${cwFields({ clue: '', answer: '' })}
+      <div class="btn-row end" style="margin-top:0">
+        ${phase === 'verifica' ? `<button type="button" class="btn ghost" data-action="cw-close-add" data-gift="${g.id}">Annulla</button>` : ''}
+        <button class="btn">Aggiungi</button>
+      </div>
+    </form>`;
+  const addBlock = locked ? '' : phase === 'raccolta' || ui.cwAdd[g.id] ? form
+    : `<button class="add-big" data-action="cw-open-add" data-gift="${g.id}">＋ Aggiungi un’altra definizione</button>`;
+
+  const item = it => {
+    const w = normAnswer(it.answer), p = wordPattern(it.answer), bad = unplaced.has(it.id);
+    return `<li class="cw-item ${it.ok ? 'ok' : ''} ${bad ? 'bad' : ''}">
+      <div class="cw-main">
+        <p class="cw-clue">${esc(it.clue)}</p>
+        <p class="cw-ans">${w} <small>${w.length} lettere${p ? ` · ${p}` : ''}</small></p>
+        <p class="cw-meta">${it.by ? `da ${esc(nameOf(it.by))}` : ''}${it.ok ? ` · <span class="ok-text">✓ confermata${it.okBy ? ` da ${esc(nameOf(it.okBy))}` : ''}</span>` : ''}${bad ? ' · <span class="tag gold">non entra nello schema</span>' : ''}</p>
+        ${locked ? '' : `<div class="cw-tools">
+          <button class="tool" data-action="cw-edit" data-gift="${g.id}" data-item="${it.id}">Modifica</button>
+          <button class="tool danger" data-action="cw-del" data-gift="${g.id}" data-item="${it.id}">Elimina</button>
+        </div>`}
+      </div>
+      ${phase === 'verifica' ? `<button class="confirm ${it.ok ? 'on' : ''}" aria-pressed="${!!it.ok}" data-action="cw-confirm" data-gift="${g.id}" data-item="${it.id}">
+        <span class="big-tick">${it.ok ? '✓' : '○'}</span>${it.ok ? 'Confermata' : 'Conferma'}</button>` : ''}
+    </li>`;
+  };
+  const list = n ? `<ul class="cw-list">${items.map(item).join('')}</ul>` : '';
+
+  if (phase === 'raccolta') {
+    return `${cwStepper(phase)}
+    <p class="cw-intro">Ognuno può aggiungere una definizione con la sua risposta per il cruciverba di ${h}. Quando ce ne sono abbastanza si passa alla verifica.</p>
+    ${addBlock}
+    ${n ? `<div class="panel-head" style="margin-top:18px"><h2>Definizioni <span class="count">${n}</span></h2></div>${list}`
+        : `<div class="empty">Ancora nessuna definizione.<br>Scrivi la prima! ✏️</div>`}
+    <section class="panel">
+      <h2>Pronti per la verifica?</h2>
+      <p class="hint">${n < 10 ? `Consigliate almeno 10–15 definizioni: ora ${n === 1 ? 'ce n’è 1' : `ce ne sono ${n}`}.` : `Ci sono ${n} definizioni: potete passare alla verifica quando volete.`}</p>
+      <button class="btn" data-action="cw-phase" data-gift="${g.id}" data-to="verifica" ${n < 2 ? 'disabled' : ''}>Passa alla verifica ›</button>
+    </section>`;
+  }
+
+  if (phase === 'verifica') {
+    return `${cwStepper(phase)}
+    <p class="cw-intro">Controllate ogni definizione e risposta (ortografia, lettere, se ha senso…) e confermatela. Se una viene modificata, va confermata di nuovo.</p>
+    <section class="panel">
+      <div class="panel-head"><h2>Confermate <span class="count">${okCount}/${n}</span></h2></div>
+      <div class="progress lg"><span style="width:${n ? (okCount / n) * 100 : 0}%"></span></div>
+      ${L && L.unplaced.length ? `<div class="callout gold" style="margin:0 0 12px"><span>⚠️ Non entrano nello schema: <b>${L.unplaced.map(u => esc(u.word)).join(', ')}</b>. Provate a cambiarle o eliminarle, altrimenti verranno escluse.</span></div>` : ''}
+      <button class="btn" data-action="cw-final" data-gift="${g.id}" ${allOk ? '' : 'disabled'}>📄 Genera il cruciverba definitivo</button>
+      ${allOk ? '' : `<p class="hint mt">${n - okCount === 1 ? 'Manca 1 conferma' : `Mancano ${n - okCount} conferme`}: quando sono tutte confermate si può generare il PDF.</p>`}
+    </section>
+    ${list}
+    ${L ? cwBoard(g, L, false) : ''}
+    ${addBlock}
+    <button class="link-btn unchoose" data-action="cw-phase" data-gift="${g.id}" data-to="raccolta">↺ Torna alla raccolta</button>`;
+  }
+
+  return `${cwStepper(phase)}
+  <div class="callout party">🎉 Il cruciverba di ${h} è pronto!</div>
+  <div class="btn-row center" style="margin:0 0 4px"><button class="btn" data-action="cw-pdf" data-gift="${g.id}">📄 Scarica il PDF</button></div>
+  ${L ? cwBoard(g, L, true) : ''}
+  ${L && L.unplaced.length ? `<p class="hint">Escluse perché non entravano nello schema: ${L.unplaced.map(u => esc(u.word)).join(', ')}.</p>` : ''}
+  <button class="link-btn unchoose" data-action="cw-reopen" data-gift="${g.id}">↺ Riapri per modificare</button>`;
+}
+
+/* ---------- PDF (jsPDF caricato solo quando serve) ---------- */
+let jsPdfPromise = null;
+function loadJsPdf() {
+  if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+  jsPdfPromise ??= new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload = () => resolve(window.jspdf.jsPDF);
+    s.onerror = () => { jsPdfPromise = null; reject(new Error('jsPDF non caricato')); };
+    document.head.appendChild(s);
+  });
+  return jsPdfPromise;
+}
+// i font standard del PDF conoscono solo l'alfabeto latino: via emoji e simboli strani
+const pdfText = s => String(s ?? '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...')
+  .replace(/[^\x20-\x7E\xA0-\xFF]/g, '').replace(/\s+/g, ' ').trim();
+
+async function downloadCrosswordPdf(g) {
+  const L = layoutOf(g);
+  if (!L) return;
+  toast('Preparo il PDF…');
+  let JsPDF;
+  try { JsPDF = await loadJsPdf(); } catch { toast('⚠️ Non riesco a creare il PDF: controlla la connessione'); return; }
+  const name = nameOf(g.honoreeId);
+  const doc = new JsPDF({ unit: 'mm', format: 'a4' });
+  const PW = 210, PH = 297, M = 15;
+  doc.setLineHeightFactor(1.25);
+  doc.setProperties({ title: pdfText(`Cruciverba di laurea - ${name}`) });
+  const goto = page => { while (doc.getNumberOfPages() < page) doc.addPage(); doc.setPage(page); };
+
+  const grid = (top, maxH, solution) => {
+    const cs = Math.min(10, (PW - 2 * M) / L.w, maxH / L.h);
+    const left = (PW - cs * L.w) / 2;
+    doc.setDrawColor(40);
+    doc.setLineWidth(0.3);
+    for (const c of L.cells) {
+      const x = left + c.x * cs, y = top + c.y * cs;
+      doc.rect(x, y, cs, cs);
+      if (c.num) {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(Math.max(4.5, cs * 0.85)); doc.setTextColor(90);
+        doc.text(String(c.num), x + 0.5, y + cs * 0.22 + 0.6);
+        doc.setTextColor(0);
+      }
+      if (solution) {
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(cs * 1.7);
+        doc.text(c.ch, x + cs / 2, y + cs * 0.8, { align: 'center' });
+      }
+    }
+    return top + cs * L.h;
+  };
+
+  // Pagina 1: schema vuoto + definizioni
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(22);
+  doc.text(pdfText(`Il cruciverba di ${name}`), PW / 2, 24, { align: 'center' });
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(110);
+  doc.text('Buona laurea!', PW / 2, 31, { align: 'center' });
+  doc.setTextColor(0);
+  const nClues = L.across.length + L.down.length;
+  const gridBottom = grid(40, nClues > 24 ? 125 : 155, false);
+
+  const colW = (PW - 2 * M - 10) / 2;
+  const lineH = 10 * 1.25 / 2.835;   // 10pt con interlinea 1.25, in mm
+  const column = (title, list, x) => {
+    let page = 1, y = gridBottom + 12;
+    if (y > PH - M - 25) { page = 2; y = M + 8; }
+    goto(page);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+    doc.text(title, x, y);
+    y += 7;
+    for (const e of list) {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+      const lines = doc.splitTextToSize(pdfText(`${e.num}. ${e.clue}${e.pattern ? ` (${e.pattern})` : ''}`), colW);
+      const hh = lines.length * lineH;
+      if (y + hh > PH - M) { page++; goto(page); y = M + 8; }
+      doc.text(lines, x, y);
+      y += hh + 1.6;
+    }
+  };
+  column('ORIZZONTALI', L.across, M);
+  column('VERTICALI', L.down, M + colW + 10);
+
+  // Ultima pagina: soluzioni
+  goto(doc.getNumberOfPages());
+  doc.addPage();
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
+  doc.text('Soluzioni', PW / 2, 22, { align: 'center' });
+  grid(32, PH - 32 - M, true);
+
+  doc.save(`cruciverba-${slug(name)}.pdf`);
+  toast('PDF scaricato 📄');
 }
 
 /* 3) Regalo scelto */
@@ -1173,6 +1577,65 @@ const actions = {
     });
   },
   'copy-link'() { copyText(shareLink()); },
+
+  // --- cruciverba ---
+  'cw-open-add'(d) {
+    if (!requireMe('Dicci chi sei, così si sa chi ha scritto la definizione')) return;
+    ui.cwAdd[d.gift] = true;
+    render();
+    document.querySelector('form[data-form="cw-add"] textarea[name="clue"]')?.focus();
+  },
+  'cw-close-add'(d) { ui.cwAdd[d.gift] = false; render(); },
+  'cw-confirm'(d) {
+    if (!requireMe('Dicci chi sei per confermare')) return;
+    commit(() => {
+      const it = cwItem(d.gift, d.item);
+      if (!it) return;
+      it.ok = !it.ok;
+      it.okBy = it.ok ? me : null;
+    });
+  },
+  'cw-edit'(d) {
+    const it = cwItem(d.gift, d.item);
+    if (!it) return;
+    openModal(`<h2>Modifica definizione</h2>
+      <form data-form="cw-edit" data-gift="${d.gift}" data-item="${it.id}" style="margin-top:12px">
+        ${cwFields(it)}
+        ${it.ok ? '<p class="hint">Se la modifichi, andrà confermata di nuovo.</p>' : ''}
+        <div class="btn-row end"><button type="button" class="btn ghost" data-action="close-modal">Annulla</button><button class="btn">Salva</button></div>
+      </form>`);
+  },
+  'cw-del'(d) {
+    const it = cwItem(d.gift, d.item);
+    if (!it) return;
+    ask('Eliminare la definizione?', `“${esc(it.clue)}” → <b>${esc(normAnswer(it.answer))}</b>`, 'Elimina', () => commit(() => {
+      const cw = ensureCw(giftOf(d.gift));
+      cw.items = cw.items.filter(x => x.id !== d.item);
+    }));
+  },
+  'cw-phase'(d) {
+    const text = d.to === 'verifica'
+      ? ['Passare alla verifica?', 'Si controllano e si confermano una per una tutte le definizioni. Si potrà comunque aggiungerne altre.', 'Passa alla verifica']
+      : ['Tornare alla raccolta?', 'Le conferme già date restano salvate.', 'Torna alla raccolta'];
+    ask(text[0], text[1], text[2], () => commit(() => { ensureCw(giftOf(d.gift)).phase = d.to; }));
+  },
+  'cw-final'(d) {
+    const g = giftOf(d.gift), cw = cwOf(g), L = layoutOf(g);
+    if (!cw.items.length || !cw.items.every(i => i.ok)) { toast('Prima vanno confermate tutte le definizioni'); return; }
+    const warn = L && L.unplaced.length
+      ? `<br><br>⚠️ ${L.unplaced.length === 1 ? 'Una parola non entra' : `${L.unplaced.length} parole non entrano`} nello schema e ${L.unplaced.length === 1 ? 'verrà esclusa' : 'verranno escluse'}: <b>${L.unplaced.map(u => esc(u.word)).join(', ')}</b>.`
+      : '';
+    ask('Generare il cruciverba definitivo?', `Le definizioni vengono bloccate e si scarica il PDF con lo schema, le definizioni e le soluzioni.${warn}`, 'Genera il PDF', () => {
+      commit(() => { const c = ensureCw(giftOf(d.gift)); c.phase = 'definitivo'; c.finalAt = Date.now(); });
+      downloadCrosswordPdf(giftOf(d.gift));
+    });
+  },
+  'cw-pdf'(d) { downloadCrosswordPdf(giftOf(d.gift)); },
+  'cw-reopen'(d) {
+    ask('Riaprire il cruciverba?', 'Si torna alla verifica e si possono di nuovo modificare definizioni e risposte.', 'Riapri', () =>
+      commit(() => { ensureCw(giftOf(d.gift)).phase = 'verifica'; }));
+  },
+  'cw-sol'(d) { ui.cwSol[d.gift] = !(ui.cwSol[d.gift] ?? !d.final); render(); },
 };
 
 const forms = {
@@ -1241,6 +1704,31 @@ const forms = {
     closeModal();
     toast(`${name} aggiunto al gruppo`);
   },
+  'cw-add'(fd, f) {
+    if (!requireMe('Dicci chi sei, così si sa chi ha scritto la definizione')) return;
+    const gid = f.dataset.gift;
+    const v = readCw(fd, gid, null);
+    if (!v) return;
+    f.reset();
+    const id = uid();
+    commit(() => {
+      ensureCw(giftOf(gid)).items.push({ id, ...v, by: me, at: Date.now(), ok: false, okBy: null });
+      ui.cwAdd[gid] = false;
+    });
+    toast('Definizione aggiunta ✏️');
+  },
+  'cw-edit'(fd, f) {
+    const v = readCw(fd, f.dataset.gift, f.dataset.item);
+    if (!v) return;
+    commit(() => {
+      const it = cwItem(f.dataset.gift, f.dataset.item);
+      if (!it) return;
+      if (it.clue !== v.clue || it.answer !== v.answer) { it.ok = false; it.okBy = null; }
+      Object.assign(it, v);
+    });
+    closeModal();
+    toast('Definizione aggiornata');
+  },
   'edit-person'(fd, f) {
     const name = clean(fd.get('name'));
     if (!name) return;
@@ -1282,6 +1770,11 @@ document.addEventListener('change', e => {
   if (el) changes[el.dataset.change]?.(el);
 });
 document.addEventListener('input', e => {
+  if (e.target.name === 'answer') {
+    const prev = e.target.form?.querySelector('[data-cw-preview]');
+    if (prev) prev.textContent = cwPreviewText(e.target.value);
+    return;
+  }
   if (e.target.name !== 'cost') return;
   const out = e.target.form?.querySelector('[data-perhead]');
   if (!out) return;
@@ -1327,7 +1820,7 @@ function render({ keep = false } = {}) {
       const k = draftKey(el);
       if (k && k in saved && el.value !== saved[k]) {
         el.value = saved[k];
-        if (el.name === 'cost') el.dispatchEvent(new Event('input', { bubbles: true }));
+        if (el.name === 'cost' || el.name === 'answer') el.dispatchEvent(new Event('input', { bubbles: true }));
       }
       if (focus && k === focus.k) {
         el.focus();

@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#A5192F">
+<title>Regali di Laurea</title>
+<meta name="description" content="Proposte, voti e pagamenti per i regali di laurea del gruppo.">
+<meta property="og:title" content="Regali di laurea 🎓">
+<meta property="og:description" content="Proponete idee, votatele e tenete traccia di chi ha mandato i soldi.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --surface-2: #F3ECE4;
+  --ink: #1E1915;
+  --muted: #6F665F;
+  --line: #E7DCD0;
+  --accent: #A5192F;
+  --accent-hover: #8B1427;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #F8E2E5;
+  --accent-soft-ink: #8B1427;
+  --laurel: #3D6B35;
+  --laurel-soft: #E3EEDD;
+  --gold: #B7861F;
+  --gold-ink: #7E560C;
+  --gold-soft: #F8ECD2;
+  --tick-ink: #FFFFFF;
+  --hero-from: #A5192F;
+  --hero-to: #6A0E1E;
+  --shadow: 0 1px 2px rgba(30,25,21,.05), 0 6px 18px rgba(30,25,21,.06);
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15110E;
+    --surface: #201A16;
+    --surface-2: #2B231E;
+    --ink: #F3ECE5;
+    --muted: #A99E94;
+    --line: #3A3029;
+    --accent: #E35A6F;
+    --accent-hover: #EC7385;
+    --accent-ink: #1A0A0D;
+    --accent-soft: #3E1B22;
+    --accent-soft-ink: #F7AAB6;
+    --laurel: #8CC47E;
+    --laurel-soft: #1E321D;
+    --gold: #E2B355;
+    --gold-ink: #EFC877;
+    --gold-soft: #3A2C12;
+    --tick-ink: #10200D;
+    --hero-from: #7E1A2B;
+    --hero-to: #3F0C16;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.noscroll { overflow: hidden; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h1 { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 30px; letter-spacing: -.01em; }
+h2 { font-size: 17px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 650; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: 680px; margin: 0 auto; padding: 16px 16px 56px; }
+
+/* --- top bar --- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in { max-width: 680px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 18px; }
+.me-chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 55%;
+  padding: 5px 12px 5px 5px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.me-chip span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-chip .dot { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700; }
+.me-chip.anon { padding: 7px 14px; border-color: var(--accent); color: var(--accent); }
+
+/* --- buttons --- */
+.btn {
+  appearance: none; border: 1px solid transparent; background: var(--accent); color: var(--accent-ink);
+  font: inherit; font-weight: 600; padding: 9px 16px; min-height: 42px; border-radius: 12px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: translateY(1px); }
+.btn.small { padding: 5px 12px; min-height: 34px; font-size: 13.5px; border-radius: 10px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.danger { color: var(--accent); }
+.link-btn { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--muted); font-size: 15px; cursor: pointer; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn-row.end { justify-content: flex-end; }
+.btn-row.center { justify-content: center; }
+
+/* --- text helpers --- */
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.lead { color: var(--muted); margin-top: 8px; font-size: 15.5px; }
+.hint { color: var(--muted); font-size: 13.5px; margin: 4px 0 10px; }
+.muted { color: var(--muted); }
+.ok-text { color: var(--laurel); font-weight: 600; }
+.mini { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; }
+.count {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; margin-left: 4px;
+  border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; vertical-align: 2px;
+}
+.mt { margin-top: 10px; }
+
+/* --- badges & tags --- */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.badge.neutral { background: var(--surface-2); color: var(--muted); }
+.badge.accent { background: var(--accent-soft); color: var(--accent-soft-ink); }
+.badge.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.badge.laurel { background: var(--laurel-soft); color: var(--laurel); }
+.tag { flex: none; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+.tag.grad { background: var(--accent-soft); color: var(--accent-soft-ink); }
+.tag.gold { background: var(--gold-soft); color: var(--gold-ink); }
+
+/* --- home --- */
+.intro { padding: 12px 0 4px; }
+.gift-list { display: grid; gap: 12px; margin: 20px 0 8px; }
+.gift-card {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); text-decoration: none; transition: border-color .15s, transform .15s;
+}
+.gift-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.gift-card.secret { border-style: dashed; box-shadow: none; background: transparent; }
+.avatar {
+  flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c); color: #fff; font-weight: 700; font-size: 16px; letter-spacing: .02em;
+}
+.avatar.lg { width: 64px; height: 64px; font-size: 22px; }
+.gc-body { flex: 1; min-width: 0; }
+.gc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.gc-title { font-family: Fraunces, Georgia, serif; font-size: 19px; font-weight: 700; }
+.gc-sub { margin-top: 4px; font-size: 14px; overflow-wrap: anywhere; }
+.gc-meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.gc-checks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.gc-checks .on { color: var(--laurel); font-weight: 600; }
+.chev { color: var(--muted); font-size: 24px; line-height: 1; align-self: center; }
+.progress { height: 6px; margin-top: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.progress.lg { height: 10px; margin: 0 0 12px; }
+.progress span { display: block; height: 100%; background: var(--laurel); border-radius: inherit; transition: width .3s; }
+
+/* --- panels --- */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 14px 0; box-shadow: var(--shadow); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.callout { display: flex; align-items: center; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; padding: 12px 14px; margin: 14px 0; border-radius: 14px; background: var(--surface-2); font-size: 14.5px; }
+.callout.ok { background: var(--laurel-soft); }
+.callout.gold { background: var(--gold-soft); }
+.callout.party { justify-content: center; text-align: center; padding: 18px; font-size: 17px; font-weight: 700; background: var(--laurel-soft); color: var(--laurel); }
+.empty { text-align: center; padding: 32px 18px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+.empty .btn { margin-top: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.chip:hover { border-color: var(--muted); }
+.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip.add { border-style: dashed; color: var(--accent); }
+.foot { margin-top: 36px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* --- gift page --- */
+.back { display: inline-block; margin: 2px 0 14px; color: var(--muted); text-decoration: none; font-weight: 600; }
+.gift-hero { display: flex; align-items: center; gap: 14px; }
+.gift-hero h1 { font-size: 32px; margin-bottom: 6px; }
+.gift-hero .eyebrow { margin-bottom: 2px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin: 20px 0 14px; background: var(--surface-2); border-radius: 14px; }
+.step {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px 7px;
+  border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.step.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.step-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--line); color: var(--ink); }
+.step.active .step-n { background: var(--accent); color: var(--accent-ink); }
+.step-c { position: absolute; top: 5px; right: 7px; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+/* rows / toggles */
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.row-toggle {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: inherit;
+  font: inherit; text-align: left; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.row-toggle.on { background: var(--laurel-soft); border-color: color-mix(in srgb, var(--laurel) 45%, var(--line)); }
+.row-toggle:disabled { cursor: default; }
+.tick { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--tick-ink); }
+.row-toggle.on .tick { background: var(--laurel); border-color: var(--laurel); }
+.row-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.row-amt { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+
+/* forms */
+input, select, textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; min-height: 44px;
+}
+textarea { resize: vertical; min-height: 64px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field { display: grid; gap: 5px; margin-bottom: 12px; }
+.field > span { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field i { font-style: normal; font-weight: 400; }
+.field .hint { margin: 0; }
+.inline-form { display: flex; gap: 8px; }
+.inline-form input { flex: 1; min-width: 0; }
+.stack { display: grid; gap: 10px; }
+.check-line { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.check-line input { width: 18px; height: 18px; min-height: 0; flex: none; accent-color: var(--accent); }
+
+/* proposals */
+.add-big {
+  width: 100%; padding: 14px; margin: 0 0 14px; border: 2px dashed var(--line); border-radius: var(--radius);
+  background: transparent; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer;
+}
+.add-big:hover { border-color: var(--accent); }
+.proposals { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.prop {
+  display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.prop.lead { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.prop.chosen { border: 2px solid var(--gold); }
+.prop-badges { display: flex; gap: 6px; margin-bottom: 6px; }
+.prop-badges:empty { display: none; }
+.prop-title { font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.prop-link { display: inline-block; margin-top: 4px; color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
+.prop-link:hover { text-decoration: underline; }
+.prop-note { margin-top: 6px; font-size: 14px; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
+.prop-cost { margin-top: 10px; font-size: 14px; }
+.prop-cost .ph { color: var(--accent); }
+.prop-foot { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.vote {
+  align-self: start; display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 8px 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+}
+.vote .e { font-size: 18px; line-height: 1.2; }
+.vote b { font-size: 16px; }
+.vote small { font-size: 11px; color: var(--muted); }
+.vote.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-ink); }
+.vote.on small { color: inherit; }
+.prop-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.prop-tools .spacer { flex: 1; }
+.tool { background: none; border: 0; padding: 6px 9px; border-radius: 8px; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.tool:hover { background: var(--surface-2); color: var(--ink); }
+.tool.danger { color: var(--accent); }
+
+/* chosen gift */
+.chosen-card { margin: 0 0 14px; padding: 20px; border-radius: var(--radius); color: #fff; background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); }
+.chosen-card .eyebrow { color: rgba(255,255,255,.75); }
+.chosen-card h2 { font-family: Fraunces, Georgia, serif; font-size: 24px; overflow-wrap: anywhere; }
+.chosen-card .prop-link { color: #fff; opacity: .9; }
+.chosen-card .hint { color: rgba(255,255,255,.75); margin: 10px 0 0; }
+.money { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.money-box { display: grid; align-content: start; gap: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.12); }
+.money-box > span { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; opacity: .85; }
+.money-box input { background: rgba(255,255,255,.95); color: #1E1915; border: 0; font-weight: 700; min-height: 40px; }
+.money-box strong { font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 40px; }
+.checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.check-item { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.check-item.done { border-color: color-mix(in srgb, var(--laurel) 45%, var(--line)); }
+.ci-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ci-head h3 { flex: 1; }
+.ci-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--surface-2); color: var(--muted); }
+.check-item.done .ci-n { background: var(--laurel); color: var(--tick-ink); }
+.check-item.loud h3 { text-transform: uppercase; letter-spacing: .03em; font-size: 14px; }
+.check-item.loud:not(.done) { border: 2px solid var(--accent); background: var(--accent-soft); }
+.check-item.loud:not(.done) .ci-n { background: var(--accent); color: var(--accent-ink); }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 14px; background: var(--surface-2); padding: 12px 14px; border-radius: 12px; margin: 0; }
+.unchoose { display: block; margin: 22px auto 0; }
+
+/* secret */
+.secret-screen { text-align: center; padding: 40px 8px; }
+.secret-screen .big { font-size: 64px; line-height: 1; margin-bottom: 14px; }
+.secret-screen p { color: var(--muted); margin-top: 10px; }
+
+/* modal & toast */
+.modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(20,14,10,.5); }
+.modal[hidden] { display: none; }
+.sheet {
+  position: relative; width: 100%; max-width: 520px; max-height: 90vh; overflow: auto;
+  background: var(--surface); border-radius: 20px 20px 0 0; padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+  animation: up .2s ease-out;
+}
+.sheet > h2 { font-family: Fraunces, Georgia, serif; font-size: 22px; padding-right: 40px; margin-bottom: 6px; }
+.sheet > p { margin-bottom: 8px; }
+.sheet .close { position: absolute; top: 14px; right: 14px; }
+@keyframes up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 600px) { .modal { align-items: center; padding: 24px; } .sheet { border-radius: 20px; } }
+.who-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 12px 0 8px; }
+.who { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.who:hover { border-color: var(--accent); }
+.who.on { border-color: var(--accent); background: var(--accent-soft); }
+.who small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 60; width: max-content; max-width: calc(100% - 32px);
+  transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 380px) {
+  .money-box strong { font-size: 22px; }
+  .step { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* =========================================================
+   Configurazione
+   ========================================================= */
+// Configurazione Firebase (dalla console: Impostazioni progetto → Le tue app).
+// Se resta null l'app funziona in "bozza locale" (dati solo in questo browser).
+const FIREBASE_CONFIG = null;
+const ONLINE = !!FIREBASE_CONFIG;
+
+const KEY = 'regali-laurea:v1';
+const ME_KEY = 'regali-laurea:me';
+const GROUP_KEY = 'regali-laurea:gruppo';
+const GRADUATI = ['Marti', 'Tito', 'Teo Leo', 'Malgra', 'Viola'];
+const COLORS = ['#A5192F', '#3D6B35', '#2F5D8A', '#9A6512', '#6B3F8A'];
+const METODI = {
+  'Satispay': 'Numero di telefono',
+  'PayPal': 'Email o link paypal.me',
+  'Bonifico': 'IBAN e intestatario',
+  'Revolut': '@username o numero',
+  'Contanti': 'Quando/dove (es. alla festa)',
+  'Altro': 'Dettagli',
+};
+
+/* =========================================================
+   Utility
+   ========================================================= */
+const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const EUR = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' });
+const eur = n => EUR.format(n);
+const numIt = n => n.toLocaleString('it-IT', { useGrouping: false, minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const clean = s => String(s ?? '').trim().replace(/\s+/g, ' ').slice(0, 40);
+const initials = name => String(name).split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function parseEuro(s) {
+  s = String(s ?? '').replace(/[€\s]/g, '');
+  if (!s) return null;
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');   // 1.200,50
+  s = s.replace(',', '.');
+  if (!/^\d+(\.\d+)?$/.test(s)) return null;
+  return Math.round(parseFloat(s) * 100) / 100;
+}
+// quota a testa arrotondata al centesimo per eccesso (chi anticipa non ci perde)
+const perHead = (cost, n) => (n ? Math.ceil(cost * 100 / n - 1e-9) / 100 : null);
+
+function normUrl(s) {
+  s = (s || '').trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  try { const u = new URL(s); return u.hostname.includes('.') ? u.href : ''; } catch { return ''; }
+}
+const domain = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+
+/* =========================================================
+   Archivio dati
+   - Local: bozza nel localStorage del browser
+   - Remote: Firestore, un documento per gruppo (gruppi/<codice>).
+     Ogni modifica è una transazione: la stessa funzione viene
+     riapplicata ai dati freschi del server, così due persone che
+     votano insieme non si cancellano a vicenda.
+   ========================================================= */
+const clone = o => JSON.parse(JSON.stringify(o));
+
+const Local = {
+  load() { try { const raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } },
+  save(data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} },
+  watch(cb) {
+    addEventListener('storage', e => {
+      if (e.key === KEY && e.newValue) { try { cb(JSON.parse(e.newValue)); } catch {} }
+    });
+  },
+};
+
+const Remote = {
+  fs: null, ref: null, last: null,
+  start(code, onData, onError) {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    this.fs = firebase.firestore();
+    this.fs.settings({ ignoreUndefinedProperties: true });
+    this.ref = this.fs.collection('gruppi').doc(code);
+    this.ref.onSnapshot(snap => {
+      if (!snap.exists) {
+        this.fs.runTransaction(async t => { const s = await t.get(this.ref); if (!s.exists) t.set(this.ref, seed()); }).catch(onError);
+        return;
+      }
+      this.last = snap.data();
+      onData(clone(this.last));
+    }, onError);
+  },
+  apply(fn) {
+    return this.fs.runTransaction(async t => {
+      const snap = await t.get(this.ref);
+      const fresh = snap.exists ? snap.data() : seed();
+      const mine = db;
+      db = fresh;
+      try { fn(); } finally { db = mine; }
+      t.set(this.ref, fresh);
+    });
+  },
+};
+
+function groupCode() {
+  const fromUrl = new URLSearchParams(location.search).get('g');
+  if (fromUrl && /^[\w-]{16,64}$/.test(fromUrl)) {
+    try { localStorage.setItem(GROUP_KEY, fromUrl); } catch {}
+    return fromUrl;
+  }
+  try { return localStorage.getItem(GROUP_KEY); } catch { return null; }
+}
+
+const emptyPayment = () => ({ payerId: null, method: '', details: '', cost: null, paid: {}, bought: false, notified: {} });
+
+function seed() {
+  const people = GRADUATI.map(name => ({ id: uid(), name, external: false }));
+  return {
+    version: 1,
+    people,
+    gifts: people.map(h => ({
+      id: slug(h.name),
+      honoreeId: h.id,
+      participants: people.filter(p => p.id !== h.id).map(p => p.id),
+      proposals: [],
+      chosenId: null,
+      payment: emptyPayment(),
+    })),
+  };
+}
+
+function demoData() {
+  const d = seed();
+  const by = n => d.people.find(p => p.name === n);
+  const G = id => d.gifts.find(g => g.id === id);
+  const add = (name, external = false) => { const p = { id: uid(), name, external }; d.people.push(p); return p; };
+  const prop = (g, title, link, cost, note, author, voters) => {
+    const p = { id: uid(), title, link, cost, note, by: author.id, at: Date.now() - Math.round(Math.random() * 8.64e7), votes: voters.map(v => v.id) };
+    g.proposals.push(p);
+    return p;
+  };
+  const giu = add('Giulia'), fede = add('Fede'), sara = add('Sara'), ale = add('Ale');
+  d.gifts.forEach(g => [giu, fede, sara, ale].forEach(p => g.participants.push(p.id)));
+  const bea = add('Bea', true), zio = add('Zio Paolo', true);
+
+  const marti = G('marti');
+  prop(marti, 'Weekend alle terme per due', '', 360, 'Così ci va con il moroso 😉', giu, [giu, fede, by('Tito'), sara]);
+  prop(marti, 'Fotocamera istantanea', 'https://www.amazon.it/s?k=fotocamera+istantanea', 110, '', fede, [ale]);
+  prop(marti, 'Corso di ceramica', '', 150, 'Ne parla da mesi!', sara, [sara, by('Viola')]);
+
+  const tito = G('tito');
+  tito.participants.push(bea.id);
+  const zaino = prop(tito, 'Zaino da viaggio + borraccia', 'https://www.amazon.it/s?k=zaino+da+viaggio', 140, 'Nero, almeno 30 litri', ale, [ale, giu, by('Marti'), by('Malgra'), bea]);
+  prop(tito, 'Biglietti per un concerto', '', 180, '', fede, [fede]);
+  tito.chosenId = zaino.id;
+  Object.assign(tito.payment, {
+    payerId: ale.id, method: 'Satispay', details: '333 000 0000',
+    paid: { [giu.id]: true, [by('Marti').id]: true, [fede.id]: true },
+  });
+
+  prop(G('malgra'), 'Volo in mongolfiera', '', 250, 'Da verificare le date disponibili', giu, []);
+
+  const viola = G('viola');
+  viola.participants.push(zio.id);
+  const ereader = prop(viola, 'E-reader', 'https://www.amazon.it/s?k=ereader', 170, '', sara, [sara, giu, ale, by('Tito')]);
+  viola.chosenId = ereader.id;
+  viola.payment = {
+    payerId: sara.id, method: 'PayPal', details: 'paypal.me/sara', cost: 165,
+    paid: Object.fromEntries(viola.participants.map(id => [id, true])), bought: true, notified: { [zio.id]: true },
+  };
+  return d;
+}
+
+/* =========================================================
+   Stato
+   ========================================================= */
+let db = null;
+let me = null;
+try { me = localStorage.getItem(ME_KEY); } catch {}
+const ui = { tab: {}, addOpen: {}, pending: new Set() };
+const code = ONLINE ? groupCode() : null;
+
+function setMe(id) {
+  me = id;
+  try { id ? localStorage.setItem(ME_KEY, id) : localStorage.removeItem(ME_KEY); } catch {}
+}
+// Applica subito la modifica in locale (risposta immediata) e poi la salva.
+function commit(fn) {
+  fn();
+  render();
+  if (!ONLINE) { Local.save(db); return; }
+  Remote.apply(fn).catch(err => {
+    console.error(err);
+    toast('⚠️ Modifica non salvata: controlla la connessione e riprova');
+    if (Remote.last) { db = clone(Remote.last); render(); }
+  });
+}
+const shareLink = () => `${location.origin}${location.pathname}?g=${encodeURIComponent(code)}`;
+
+/* ---------- lettura dati ---------- */
+const P = id => db.people.find(p => p.id === id);
+const nameOf = id => P(id)?.name ?? '—';
+const giftOf = id => db.gifts.find(g => g.id === id);
+const propOf = (gid, pid) => giftOf(gid)?.proposals.find(p => p.id === pid);
+const partsOf = g => g.participants.map(P).filter(Boolean);
+const chosenOf = g => g.proposals.find(p => p.id === g.chosenId) || null;
+const costOf = g => g.payment.cost ?? chosenOf(g)?.cost ?? null;
+const isGrad = p => db.gifts.some(g => g.honoreeId === p.id);
+const isPaid = (g, pid) => g.payment.payerId === pid || !!g.payment.paid[pid];
+const findByName = name => db.people.find(p => p.name.toLowerCase() === name.toLowerCase());
+const sortedProps = g => [...g.proposals].sort((a, b) =>
+  (b.id === g.chosenId) - (a.id === g.chosenId) || b.votes.length - a.votes.length || a.at - b.at);
+
+function statusOf(g) {
+  const parts = partsOf(g);
+  if (!chosenOf(g)) return { key: g.proposals.length ? 'voting' : 'empty', total: parts.length };
+  const pay = g.payment;
+  const paid = parts.filter(p => isPaid(g, p.id)).length;
+  const ext = parts.filter(p => p.external);
+  const steps = {
+    payer: !!pay.payerId,
+    method: !!pay.method,
+    allPaid: parts.length > 0 && paid === parts.length,
+    bought: !!pay.bought,
+    notified: ext.every(p => pay.notified[p.id]),
+  };
+  const done = Object.values(steps).every(Boolean);
+  return { key: done ? 'done' : 'chosen', paid, total: parts.length, ext, steps, done };
+}
+
+/* =========================================================
+   Componenti
+   ========================================================= */
+function avatar(p, size = '') {
+  const i = Math.max(0, db.gifts.findIndex(g => g.honoreeId === p.id));
+  return `<span class="avatar ${size}" style="--c:${COLORS[i % COLORS.length]}" aria-hidden="true">${esc(initials(p.name))}</span>`;
+}
+function badge(s) {
+  return {
+    empty: '<span class="badge neutral">Servono idee</span>',
+    voting: '<span class="badge accent">Si vota</span>',
+    chosen: '<span class="badge gold">Scelto · in corso</span>',
+    done: '<span class="badge laurel">Fatto 🎉</span>',
+  }[s.key];
+}
+
+function topbar() {
+  const p = P(me);
+  return `<header class="topbar"><div class="topbar-in">
+    <a class="brand" href="#/">🎓 <span>Regali di laurea</span></a>
+    ${p
+      ? `<button class="me-chip" data-action="who" title="Cambia persona"><span class="dot">${esc(initials(p.name))}</span><span>${esc(p.name)}</span></button>`
+      : `<button class="me-chip anon" data-action="who">Chi sei?</button>`}
+  </div></header>`;
+}
+
+/* ---------- Home ---------- */
+function viewHome() {
+  return `
+  <section class="intro">
+    <p class="eyebrow">${db.gifts.length} lauree, un gruppo solo</p>
+    <h1>Regali di laurea</h1>
+    <p class="lead">Proponete idee, votatele, scegliete il regalo e tenete traccia di chi ha mandato i soldi.</p>
+  </section>
+  <div class="gift-list">${db.gifts.map(giftCard).join('')}</div>
+  ${groupSection()}
+  ${ONLINE
+    ? `<footer class="foot">
+        <p>Chi ha il link vede e modifica tutto: condividilo solo con chi partecipa ai regali.</p>
+        <div class="btn-row center"><button class="btn small ghost" data-action="copy-link">🔗 Copia il link dell’app</button></div>
+      </footer>`
+    : `<footer class="foot">
+        <p><b>Bozza locale</b> — i dati sono salvati solo in questo browser.</p>
+        <div class="btn-row center">
+          <button class="btn small ghost" data-action="demo">Carica dati di esempio</button>
+          <button class="btn small ghost danger" data-action="reset">Azzera tutto</button>
+        </div>
+      </footer>`}`;
+}
+
+function giftCard(g) {
+  const h = P(g.honoreeId);
+  const href = `#/regalo/${g.id}`;
+  if (me === g.honoreeId) {
+    return `<a class="gift-card secret" href="${href}">
+      ${avatar(h)}
+      <div class="gc-body"><div class="gc-title">Regalo ${esc(h.name)}</div><div class="gc-sub muted">🤫 È il tuo! Qui niente spoiler.</div></div>
+    </a>`;
+  }
+  const s = statusOf(g);
+  let body = '';
+  if (s.key === 'empty') {
+    body = `<div class="gc-sub muted">Nessuna proposta: lancia la prima idea!</div>`;
+  } else if (s.key === 'voting') {
+    const top = sortedProps(g)[0];
+    body = `<div class="gc-sub">${plural(g.proposals.length, 'proposta', 'proposte')} · in testa: <b>${esc(top.title)}</b></div>`;
+  } else {
+    const c = chosenOf(g), cost = costOf(g);
+    const ph = cost != null ? perHead(cost, s.total) : null;
+    const mc = (on, label) => `<span class="${on ? 'on' : ''}">${on ? '✓' : '○'} ${label}</span>`;
+    body = `<div class="gc-sub">🎁 <b>${esc(c.title)}</b>${ph != null ? ` · ${eur(ph)} a testa` : ''}</div>
+      <div class="progress" title="Soldi ricevuti"><span style="width:${s.total ? (s.paid / s.total) * 100 : 0}%"></span></div>
+      <div class="gc-checks">
+        ${mc(s.steps.allPaid, `Soldi ${s.paid}/${s.total}`)}
+        ${mc(s.steps.bought, 'Regalo preso')}
+        ${s.ext.length ? mc(s.steps.notified, 'Esterni avvisati') : ''}
+      </div>`;
+  }
+  const joined = me && g.participants.includes(me);
+  return `<a class="gift-card" href="${href}">
+    ${avatar(h)}
+    <div class="gc-body">
+      <div class="gc-head"><div class="gc-title">Regalo ${esc(h.name)}</div>${badge(s)}</div>
+      ${body}
+      <div class="gc-meta">👥 ${plural(s.total, 'partecipante', 'partecipanti')}${me ? (joined ? ' · <span class="ok-text">ci sei</span>' : ' · non partecipi') : ''}</div>
+    </div>
+    <span class="chev" aria-hidden="true">›</span>
+  </a>`;
+}
+
+function groupSection() {
+  const group = db.people.filter(p => !p.external);
+  const ext = db.people.filter(p => p.external);
+  const chip = p => `<button class="chip" data-action="edit-person" data-pid="${p.id}">${esc(p.name)}${isGrad(p) ? ' 🎓' : ''}${p.id === me ? ' <span class="muted">(tu)</span>' : ''}</button>`;
+  return `<section class="panel">
+    <div class="panel-head"><h2>Il gruppo <span class="count">${group.length}</span></h2>
+      <button class="btn small ghost" data-action="add-person">+ Aggiungi</button></div>
+    <p class="hint">Chi è nel gruppo è già tra i partecipanti di tutti i regali (tranne il proprio): chi non partecipa a uno si toglie da lì.</p>
+    <div class="chips">${group.map(chip).join('')}</div>
+    ${ext.length ? `<h3 class="mini">Esterni (solo alcuni regali)</h3><div class="chips">${ext.map(chip).join('')}</div>` : ''}
+  </section>`;
+}
+
+/* ---------- Pagina regalo ---------- */
+function viewGift(g) {
+  const h = P(g.honoreeId);
+  if (me === g.honoreeId) {
+    return `<a class="back" href="#/">‹ Tutti i regali</a>
+    <div class="secret-screen">
+      <div class="big">🤫</div>
+      <h1>Ehi ${esc(h.name)}, questo è il tuo regalo!</h1>
+      <p>Qui dentro ci sono le idee e i preparativi degli altri.<br>Meglio non sbirciare 😉</p>
+      <div class="btn-row center">
+        <a class="btn" href="#/">Torno indietro</a>
+        <button class="btn ghost" data-action="who">Non sono ${esc(h.name)}</button>
+      </div>
+    </div>`;
+  }
+  const s = statusOf(g);
+  const tab = ui.tab[g.id] || (g.chosenId ? 'scelta' : 'proposte');
+  const tabs = [
+    ['partecipanti', 'Chi partecipa', s.total],
+    ['proposte', 'Proposte', g.proposals.length],
+    ['scelta', 'Regalo scelto', g.chosenId ? '✓' : ''],
+  ];
+  const body = tab === 'partecipanti' ? tabParticipants(g) : tab === 'proposte' ? tabProposals(g) : tabChosen(g);
+  return `
+  <a class="back" href="#/">‹ Tutti i regali</a>
+  <header class="gift-hero">
+    ${avatar(h, 'lg')}
+    <div><p class="eyebrow">Regalo di laurea per</p><h1>${esc(h.name)}</h1>${badge(s)}</div>
+  </header>
+  <nav class="steps" role="tablist">
+    ${tabs.map(([k, label, c], i) => `<button class="step ${tab === k ? 'active' : ''}" role="tab" aria-selected="${tab === k}" data-action="tab" data-gift="${g.id}" data-tab="${k}">
+      <span class="step-n">${i + 1}</span><span>${label}</span>${c !== '' ? `<span class="step-c">${c}</span>` : ''}
+    </button>`).join('')}
+  </nav>
+  ${body}`;
+}
+
+/* 1) Chi partecipa */
+function tabParticipants(g) {
+  const h = P(g.honoreeId);
+  const group = db.people.filter(p => !p.external && p.id !== g.honoreeId);
+  const extIn = partsOf(g).filter(p => p.external);
+  const extOther = db.people.filter(p => p.external && !g.participants.includes(p.id));
+  const n = g.participants.length;
+  const cost = g.chosenId ? costOf(g) : null;
+  const meIn = me && g.participants.includes(me);
+
+  const meBlock = !me
+    ? `<div class="callout">Dicci chi sei per segnare se partecipi.<button class="btn small" data-action="who">Chi sei?</button></div>`
+    : `<div class="callout ${meIn ? 'ok' : ''}">
+        <span>${meIn ? `✓ <b>Partecipi</b> al regalo di ${esc(h.name)}` : `Non sei tra i partecipanti`}</span>
+        <button class="btn small ${meIn ? 'ghost' : ''}" data-action="toggle-part" data-gift="${g.id}" data-pid="${me}">${meIn ? 'Non partecipo' : 'Partecipo anch’io'}</button>
+      </div>`;
+
+  const row = p => {
+    const on = g.participants.includes(p.id);
+    return `<li><button class="row-toggle ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-action="toggle-part" data-gift="${g.id}" data-pid="${p.id}">
+      <span class="tick">${on ? '✓' : ''}</span>
+      <span class="row-name">${esc(p.name)}${p.id === me ? ' <span class="muted">(tu)</span>' : ''}</span>
+      ${isGrad(p) ? '<span class="tag grad">🎓 si laurea</span>' : ''}
+      ${p.external ? '<span class="tag">esterno</span>' : ''}
+    </button></li>`;
+  };
+
+  return `
+  ${meBlock}
+  <section class="panel">
+    <div class="panel-head"><h2>Partecipanti <span class="count">${n}</span></h2>
+      <button class="btn small ghost" data-action="all-group" data-gift="${g.id}">Tutto il gruppo</button></div>
+    <p class="hint">${cost != null && n
+      ? `Regalo da ${eur(cost)}: con ${n} persone sono <b>${eur(perHead(cost, n))}</b> a testa. Se cambiano i partecipanti cambia anche la quota.`
+      : 'Tocca un nome per aggiungerlo o toglierlo.'}</p>
+    <ul class="rows">${group.map(row).join('')}${extIn.map(row).join('')}</ul>
+  </section>
+  <section class="panel">
+    <h2>Si aggiunge qualcuno da fuori?</h2>
+    <p class="hint">Amici, parenti, fidanzati… che partecipano solo a questo regalo.</p>
+    <form class="inline-form" data-form="add-external" data-gift="${g.id}">
+      <input name="name" placeholder="Nome" required maxlength="40" autocomplete="off">
+      <button class="btn">Aggiungi</button>
+    </form>
+    ${extOther.length ? `<p class="hint mt">Esterni già visti in altri regali:</p>
+      <div class="chips">${extOther.map(p => `<button class="chip add" data-action="toggle-part" data-gift="${g.id}" data-pid="${p.id}">+ ${esc(p.name)}</button>`).join('')}</div>` : ''}
+  </section>`;
+}
+
+/* 2) Proposte */
+function proposalFields(p, n) {
+  return `
+  <label class="field"><span>Idea regalo</span>
+    <input name="title" value="${esc(p.title)}" placeholder="Es. weekend alle terme, zaino, esperienza…" maxlength="120" autocomplete="off"></label>
+  <label class="field"><span>Link <i>(facoltativo)</i></span>
+    <input name="link" inputmode="url" value="${esc(p.link)}" placeholder="Incolla un link (Amazon, sito, ecc.)" autocomplete="off"></label>
+  <label class="field"><span>Costo totale in € <i>(facoltativo)</i></span>
+    <input name="cost" inputmode="decimal" value="${p.cost != null ? numIt(p.cost) : ''}" placeholder="Es. 150" autocomplete="off">
+    <span class="hint" data-perhead data-n="${n}">${p.cost != null && n ? `= ${eur(perHead(p.cost, n))} a testa (${n} persone)` : ''}</span></label>
+  <label class="field"><span>Note <i>(facoltativo)</i></span>
+    <textarea name="note" rows="2" maxlength="400" placeholder="Taglia, colore, dove comprarlo…">${esc(p.note)}</textarea></label>`;
+}
+
+function tabProposals(g) {
+  const n = g.participants.length;
+  const list = sortedProps(g);
+  const chosen = chosenOf(g);
+  const open = ui.addOpen[g.id];
+  const lead = !chosen && list[0] && list[0].votes.length > 0 && (list[1]?.votes.length ?? -1) < list[0].votes.length ? list[0].id : null;
+
+  const form = open
+    ? `<form class="panel" data-form="add-proposal" data-gift="${g.id}">
+        <h2 style="margin-bottom:12px">Nuova proposta</h2>
+        ${proposalFields({ title: '', link: '', cost: null, note: '' }, n)}
+        <div class="btn-row end" style="margin-top:0">
+          <button type="button" class="btn ghost" data-action="close-add" data-gift="${g.id}">Annulla</button>
+          <button class="btn">Aggiungi proposta</button>
+        </div>
+      </form>`
+    : `<button class="add-big" data-action="open-add" data-gift="${g.id}">＋ Aggiungi una proposta</button>`;
+
+  const card = p => {
+    const voted = me && p.votes.includes(me);
+    const isChosen = p.id === g.chosenId;
+    return `<li class="prop ${isChosen ? 'chosen' : ''} ${p.id === lead ? 'lead' : ''}">
+      <div>
+        <div class="prop-badges">${p.id === lead ? '<span class="badge accent">In testa</span>' : ''}${isChosen ? '<span class="badge gold">🎁 Scelto</span>' : ''}</div>
+        <h3 class="prop-title">${esc(p.title)}</h3>
+        ${p.link ? `<a class="prop-link" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(domain(p.link))} ↗</a>` : ''}
+        ${p.note ? `<p class="prop-note">${esc(p.note)}</p>` : ''}
+        <div class="prop-cost">${p.cost != null
+          ? `<b>${eur(p.cost)}</b> totale · <b class="ph">${n ? eur(perHead(p.cost, n)) : '—'}</b> a testa <span class="muted">(${n} pers.)</span>`
+          : `<span class="muted">Costo da definire</span> · <button class="link-btn" data-action="edit-prop" data-gift="${g.id}" data-prop="${p.id}">aggiungi</button>`}</div>
+        <div class="prop-foot">${p.by ? `Proposta da ${esc(nameOf(p.by))}` : ''}${p.votes.length ? `${p.by ? ' · ' : ''}👍 ${p.votes.map(v => esc(nameOf(v))).join(', ')}` : ''}</div>
+      </div>
+      <button class="vote ${voted ? 'on' : ''}" aria-pressed="${!!voted}" data-action="vote" data-gift="${g.id}" data-prop="${p.id}" title="${voted ? 'Togli il voto' : 'Vota'}">
+        <span class="e">👍</span><b>${p.votes.length}</b><small>${voted ? 'votato' : 'vota'}</small>
+      </button>
+      <div class="prop-tools">
+        ${!chosen ? `<button class="btn small" data-action="choose" data-gift="${g.id}" data-prop="${p.id}">✓ Scegliamo questo</button>` : ''}
+        <span class="spacer"></span>
+        <button class="tool" data-action="edit-prop" data-gift="${g.id}" data-prop="${p.id}">Modifica</button>
+        <button class="tool danger" data-action="del-prop" data-gift="${g.id}" data-prop="${p.id}">Elimina</button>
+      </div>
+    </li>`;
+  };
+
+  return `
+  ${chosen ? `<div class="callout gold"><span>Avete scelto <b>${esc(chosen.title)}</b>.</span>
+    <button class="btn small ghost" data-action="tab" data-gift="${g.id}" data-tab="scelta">Vai ai pagamenti ›</button></div>` : ''}
+  ${form}
+  ${list.length
+    ? `<ul class="proposals">${list.map(card).join('')}</ul>`
+    : `<div class="empty">Ancora nessuna idea per ${esc(nameOf(g.honoreeId))}.<br>Rompi il ghiaccio! 💡</div>`}`;
+}
+
+/* 3) Regalo scelto */
+function messageSummary(g) {
+  const c = chosenOf(g), pay = g.payment, n = g.participants.length, cost = costOf(g);
+  const lines = [`🎓 Regalo di laurea per ${nameOf(g.honoreeId)}`, `🎁 Abbiamo scelto: ${c.title}`];
+  if (c.link) lines.push(`🔗 ${c.link}`);
+  if (cost != null && n) lines.push(`💶 Totale ${eur(cost)} → ${eur(perHead(cost, n))} a testa (${n} persone)`);
+  if (pay.payerId) {
+    let l = `➡️ Mandate la vostra quota a ${nameOf(pay.payerId)}`;
+    if (pay.method) l += ` con ${pay.method}`;
+    if (pay.details) l += ` (${pay.details})`;
+    lines.push(l);
+  }
+  lines.push(`👥 Partecipano: ${partsOf(g).map(p => p.name).join(', ')}`);
+  return lines.join('\n');
+}
+function messageReminder(g) {
+  const pay = g.payment, n = g.participants.length, cost = costOf(g);
+  const missing = partsOf(g).filter(p => !isPaid(g, p.id)).map(p => p.name);
+  let l = `⏰ Promemoria regalo ${nameOf(g.honoreeId)}: mancano ancora ${missing.join(', ')}.`;
+  if (cost != null && n) l += ` Quota: ${eur(perHead(cost, n))}`;
+  if (pay.payerId) l += ` da mandare a ${nameOf(pay.payerId)}`;
+  if (pay.method) l += ` con ${pay.method}`;
+  if (pay.details) l += ` (${pay.details})`;
+  return l + '. Grazie! 🙏';
+}
+
+function tabChosen(g) {
+  const c = chosenOf(g);
+  if (!c) {
+    return `<div class="empty">Ancora nessun regalo scelto.<br>Votate le proposte e quando siete d’accordo premete <b>“Scegliamo questo”</b>.
+      <br><button class="btn" data-action="tab" data-gift="${g.id}" data-tab="proposte">Vai alle proposte</button></div>`;
+  }
+  const s = statusOf(g), pay = g.payment, parts = partsOf(g), n = parts.length;
+  const cost = costOf(g), ph = cost != null && n ? perHead(cost, n) : null;
+  const payer = P(pay.payerId);
+  const missing = parts.filter(p => !isPaid(g, p.id));
+  const waLink = text => `https://wa.me/?text=${encodeURIComponent(text)}`;
+  const item = (num, done, title, body, cls = '') => `<li class="check-item ${done ? 'done' : ''} ${cls}">
+      <div class="ci-head"><span class="ci-n">${done ? '✓' : num}</span><h3>${title}</h3></div>${body}</li>`;
+
+  const payerBody = `<select data-change="payer" data-gift="${g.id}" aria-label="Chi ha pagato">
+      <option value="">— Scegli chi anticipa i soldi —</option>
+      ${parts.map(p => `<option value="${p.id}" ${p.id === pay.payerId ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+    </select>`;
+
+  const methodBody = `<div class="chips">${Object.keys(METODI).map(m =>
+      `<button class="chip ${pay.method === m ? 'on' : ''}" data-action="method" data-gift="${g.id}" data-m="${m}">${m}</button>`).join('')}</div>
+    <input class="mt" data-change="details" data-gift="${g.id}" value="${esc(pay.details)}" placeholder="${esc(METODI[pay.method] || 'Dettagli (numero, IBAN, …)')}" aria-label="Dettagli pagamento" autocomplete="off">`;
+
+  const paidBody = `<div class="progress lg"><span style="width:${n ? (s.paid / n) * 100 : 0}%"></span></div>
+    <ul class="rows">${parts.map(p => {
+      const isPayer = p.id === pay.payerId, on = isPaid(g, p.id);
+      return `<li><button class="row-toggle ${on ? 'on' : ''}" role="switch" aria-checked="${on}" ${isPayer ? 'disabled' : ''} data-action="toggle-paid" data-gift="${g.id}" data-pid="${p.id}">
+        <span class="tick">${on ? '✓' : ''}</span>
+        <span class="row-name">${esc(p.name)}</span>
+        ${isPayer ? '<span class="tag gold">ha anticipato</span>' : ''}
+        ${p.external ? '<span class="tag">esterno</span>' : ''}
+        ${ph != null && !isPayer ? `<span class="row-amt">${eur(ph)}</span>` : ''}
+      </button></li>`;
+    }).join('')}</ul>
+    ${missing.length ? `<p class="hint mt">Mancano ${missing.length}${ph != null ? ` · ${eur(ph * missing.length)} ancora da ricevere` : ''}.</p>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn small ghost" data-action="copy" data-gift="${g.id}" data-kind="reminder">⏰ Copia promemoria</button>
+        <a class="btn small ghost" href="${waLink(messageReminder(g))}" target="_blank" rel="noopener">Invia su WhatsApp</a>
+      </div>` : ''}`;
+
+  const boughtBody = `<ul class="rows"><li><button class="row-toggle ${pay.bought ? 'on' : ''}" role="switch" aria-checked="${pay.bought}" data-action="toggle-bought" data-gift="${g.id}">
+      <span class="tick">${pay.bought ? '✓' : ''}</span>
+      <span class="row-name">${pay.bought ? 'Sì, il regalo è stato preso / ordinato' : 'Non ancora: il regalo va ancora preso'}</span>
+    </button></li></ul>`;
+
+  const notifyBody = s.ext.length
+    ? `<p class="hint">Chi non è nel gruppo non sa ancora cosa avete deciso: mandagli il riepilogo qui sotto e segna chi è stato avvisato.</p>
+      <ul class="rows">${s.ext.map(p => {
+        const on = !!pay.notified[p.id];
+        return `<li><button class="row-toggle ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-action="toggle-notified" data-gift="${g.id}" data-pid="${p.id}">
+          <span class="tick">${on ? '✓' : ''}</span><span class="row-name">${esc(p.name)}</span><span class="tag">${on ? 'avvisato' : 'da avvisare'}</span>
+        </button></li>`;
+      }).join('')}</ul>
+      <div class="btn-row">
+        <button class="btn small" data-action="copy" data-gift="${g.id}" data-kind="summary">📋 Copia messaggio</button>
+        <a class="btn small ghost" href="${waLink(messageSummary(g))}" target="_blank" rel="noopener">Invia su WhatsApp</a>
+      </div>`
+    : `<p class="hint" style="margin:0">In questo regalo non ci sono esterni: nessuno da avvisare. Se si aggiunge qualcuno da fuori, mettilo in “Chi partecipa”.</p>`;
+
+  return `
+  ${s.done ? `<div class="callout party">🎉 Tutto fatto per il regalo di ${esc(nameOf(g.honoreeId))}!</div>` : ''}
+  <section class="chosen-card">
+    <p class="eyebrow">Abbiamo scelto</p>
+    <h2>${esc(c.title)}</h2>
+    ${c.link ? `<a class="prop-link" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(domain(c.link))} ↗</a>` : ''}
+    <div class="money">
+      <label class="money-box"><span>Costo totale €</span>
+        <input data-change="cost" data-gift="${g.id}" inputmode="decimal" value="${cost != null ? numIt(cost) : ''}" placeholder="Prezzo" autocomplete="off"></label>
+      <div class="money-box"><span>A testa · ${n} pers.</span><strong>${ph != null ? eur(ph) : '—'}</strong></div>
+    </div>
+    ${pay.cost != null && c.cost != null && pay.cost !== c.cost ? `<p class="hint">Nella proposta era ${eur(c.cost)}: aggiornato al prezzo reale.</p>` : ''}
+  </section>
+
+  <ol class="checklist">
+    ${item(1, s.steps.payer, 'Chi ha pagato il regalo', payerBody)}
+    ${item(2, s.steps.method, `Come vuole ricevere i soldi${payer ? ` ${esc(payer.name)}` : ''}`, methodBody)}
+    ${item(3, s.steps.allPaid, `Tutti hanno mandato i soldi <span class="count">${s.paid}/${n}</span>`, paidBody)}
+    ${item(4, s.steps.bought, 'Il regalo è stato preso', boughtBody)}
+    ${item(5, s.steps.notified, 'Avvisati i ragazzi non del gruppo della decisione', notifyBody, 'loud')}
+  </ol>
+
+  <section class="panel">
+    <h2>Riepilogo da mandare</h2>
+    <p class="hint">Pronto da incollare nel gruppo WhatsApp.</p>
+    <pre class="msg">${esc(messageSummary(g))}</pre>
+    <div class="btn-row">
+      <button class="btn small" data-action="copy" data-gift="${g.id}" data-kind="summary">📋 Copia</button>
+      <a class="btn small ghost" href="${waLink(messageSummary(g))}" target="_blank" rel="noopener">Invia su WhatsApp</a>
+    </div>
+  </section>
+
+  <button class="link-btn unchoose" data-action="unchoose" data-gift="${g.id}">↺ Annulla la scelta e torna alle proposte</button>`;
+}
+
+/* =========================================================
+   Modali e notifiche
+   ========================================================= */
+const $app = document.getElementById('app');
+const $modal = document.getElementById('modal');
+const $toast = document.getElementById('toast');
+let modalOk = null;
+let toastTimer = null;
+
+function openModal(html) {
+  $modal.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <button type="button" class="icon-btn close" data-action="close-modal" aria-label="Chiudi">✕</button>${html}</div>`;
+  $modal.hidden = false;
+  document.body.classList.add('noscroll');
+  $modal.querySelector('[autofocus]')?.focus();
+}
+function closeModal() {
+  $modal.hidden = true;
+  $modal.innerHTML = '';
+  modalOk = null;
+  document.body.classList.remove('noscroll');
+}
+function ask(title, text, okLabel, fn) {
+  openModal(`<h2>${title}</h2><p>${text}</p>
+    <div class="btn-row end">
+      <button type="button" class="btn ghost" data-action="close-modal">Annulla</button>
+      <button type="button" class="btn" data-action="modal-ok">${okLabel}</button>
+    </div>`);
+  modalOk = fn;
+}
+function toast(text) {
+  $toast.textContent = text;
+  $toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $toast.classList.remove('show'), 2400);
+}
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  toast('Copiato! Ora incollalo su WhatsApp');
+}
+
+function whoModal(message) {
+  const all = [...db.people.filter(p => !p.external), ...db.people.filter(p => p.external)];
+  openModal(`<h2>Chi sei?</h2>
+    <p class="hint">${message || 'Serve solo per sapere chi vota e chi partecipa. Niente password.'}</p>
+    <div class="who-grid">${all.map(p => `<button type="button" class="who ${p.id === me ? 'on' : ''}" data-action="set-me" data-pid="${p.id}">
+      ${esc(p.name)}${isGrad(p) ? ' 🎓' : ''}${p.external ? '<small>esterno</small>' : ''}</button>`).join('')}</div>
+    <form class="stack" data-form="new-me">
+      <h3 class="mini">Non sei in lista? Aggiungiti</h3>
+      <div class="inline-form"><input name="name" placeholder="Il tuo nome" required maxlength="40" autocomplete="off"><button class="btn">Sono io</button></div>
+      <label class="check-line"><input type="checkbox" name="group" checked> Faccio parte del gruppo (partecipo ai regali di tutti)</label>
+    </form>`);
+}
+function requireMe(message) {
+  if (me) return true;
+  whoModal(message || 'Prima dicci chi sei 🙂');
+  return false;
+}
+
+function removePerson(pid) {
+  db.people = db.people.filter(p => p.id !== pid);
+  db.gifts.forEach(g => {
+    g.participants = g.participants.filter(x => x !== pid);
+    g.proposals.forEach(pr => { pr.votes = pr.votes.filter(x => x !== pid); if (pr.by === pid) pr.by = null; });
+    delete g.payment.paid[pid];
+    delete g.payment.notified[pid];
+    if (g.payment.payerId === pid) g.payment.payerId = null;
+  });
+  if (me === pid) setMe(null);
+}
+
+function readProposal(fd) {
+  let title = String(fd.get('title') || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+  let link = String(fd.get('link') || '').trim();
+  const costRaw = String(fd.get('cost') || '').trim();
+  const note = String(fd.get('note') || '').trim().slice(0, 400);
+  // link incollato nel campo "idea"
+  const m = title.match(/(https?:\/\/\S+|www\.\S+)/i);
+  if (!link && m) { link = m[0]; title = title.replace(m[0], '').trim(); }
+  if (!title && !link) { toast('Scrivi un’idea o incolla un link'); return null; }
+  const url = link ? normUrl(link) : '';
+  if (link && !url) { toast('Il link non sembra valido'); return null; }
+  const cost = parseEuro(costRaw);
+  if (costRaw && cost == null) { toast('Costo non valido (es. 120 o 120,50)'); return null; }
+  return { title: title || domain(url), link: url, cost, note };
+}
+
+/* =========================================================
+   Azioni
+   ========================================================= */
+const actions = {
+  who: () => whoModal(),
+  'close-modal': () => closeModal(),
+  'modal-ok': () => { const fn = modalOk; closeModal(); fn && fn(); },
+  'set-me'(d) {
+    setMe(d.pid);
+    closeModal();
+    render();
+    const own = db.gifts.some(g => g.honoreeId === d.pid);
+    toast(own ? `Ciao ${nameOf(d.pid)}! Il tuo regalo resta segreto 🤫` : `Ciao ${nameOf(d.pid)}!`);
+  },
+  tab(d) { ui.tab[d.gift] = d.tab; render(); },
+
+  'toggle-part'(d) {
+    commit(() => {
+      const g = giftOf(d.gift), i = g.participants.indexOf(d.pid);
+      if (i >= 0) {
+        g.participants.splice(i, 1);
+        if (g.payment.payerId === d.pid) g.payment.payerId = null;
+      } else g.participants.push(d.pid);
+    });
+  },
+  'all-group'(d) {
+    commit(() => {
+      const g = giftOf(d.gift);
+      db.people.filter(p => !p.external && p.id !== g.honoreeId && !g.participants.includes(p.id)).forEach(p => g.participants.push(p.id));
+    });
+    toast('Aggiunto tutto il gruppo');
+  },
+
+  'open-add'(d) {
+    if (!requireMe('Dicci chi sei, così si sa chi ha proposto l’idea')) return;
+    ui.addOpen[d.gift] = true;
+    render();
+    document.querySelector('form[data-form="add-proposal"] input[name="title"]')?.focus();
+  },
+  'close-add'(d) { ui.addOpen[d.gift] = false; render(); },
+  vote(d) {
+    if (!requireMe('Dicci chi sei per poter votare')) return;
+    commit(() => {
+      const p = propOf(d.gift, d.prop), i = p.votes.indexOf(me);
+      i >= 0 ? p.votes.splice(i, 1) : p.votes.push(me);
+    });
+  },
+  'edit-prop'(d) {
+    const g = giftOf(d.gift), p = propOf(d.gift, d.prop);
+    openModal(`<h2>Modifica proposta</h2>
+      <form data-form="edit-prop" data-gift="${g.id}" data-prop="${p.id}" style="margin-top:12px">
+        ${proposalFields(p, g.participants.length)}
+        <div class="btn-row end"><button type="button" class="btn ghost" data-action="close-modal">Annulla</button><button class="btn">Salva</button></div>
+      </form>`);
+  },
+  'del-prop'(d) {
+    const p = propOf(d.gift, d.prop);
+    ask('Eliminare la proposta?', `“${esc(p.title)}” e i suoi voti verranno cancellati.`, 'Elimina', () => commit(() => {
+      const g = giftOf(d.gift);
+      g.proposals = g.proposals.filter(x => x.id !== d.prop);
+      if (g.chosenId === d.prop) { g.chosenId = null; g.payment = emptyPayment(); }
+    }));
+  },
+  choose(d) {
+    const g = giftOf(d.gift), p = propOf(d.gift, d.prop);
+    ask('Scegliete questo regalo?', `<b>${esc(p.title)}</b> diventa il regalo per ${esc(nameOf(g.honoreeId))}. Poi si passa a pagamenti e organizzazione.`, 'Sì, scegliamo questo', () => {
+      commit(() => { const gg = giftOf(d.gift); gg.chosenId = d.prop; gg.payment = emptyPayment(); ui.tab[gg.id] = 'scelta'; });
+      scrollTo(0, 0);
+      toast('Regalo scelto! 🎁');
+    });
+  },
+  unchoose(d) {
+    ask('Annullare la scelta?', 'Si torna alle proposte. Le informazioni su chi ha pagato verranno azzerate.', 'Annulla la scelta', () => commit(() => {
+      const g = giftOf(d.gift);
+      g.chosenId = null;
+      g.payment = emptyPayment();
+      ui.tab[g.id] = 'proposte';
+    }));
+  },
+
+  method(d) { commit(() => { const pay = giftOf(d.gift).payment; pay.method = pay.method === d.m ? '' : d.m; }); },
+  'toggle-paid'(d) { commit(() => { const pay = giftOf(d.gift).payment; pay.paid[d.pid] = !pay.paid[d.pid]; }); },
+  'toggle-bought'(d) { commit(() => { const pay = giftOf(d.gift).payment; pay.bought = !pay.bought; }); },
+  'toggle-notified'(d) { commit(() => { const pay = giftOf(d.gift).payment; pay.notified[d.pid] = !pay.notified[d.pid]; }); },
+  copy(d) { const g = giftOf(d.gift); copyText(d.kind === 'reminder' ? messageReminder(g) : messageSummary(g)); },
+
+  'add-person'() {
+    openModal(`<h2>Aggiungi al gruppo</h2>
+      <form class="stack" data-form="add-person" style="margin-top:12px">
+        <input name="name" placeholder="Nome" required maxlength="40" autocomplete="off" autofocus>
+        <label class="check-line"><input type="checkbox" name="all" checked> Partecipa a tutti i regali</label>
+        <div class="btn-row end"><button class="btn">Aggiungi</button></div>
+      </form>`);
+  },
+  'edit-person'(d) {
+    const p = P(d.pid), grad = isGrad(p);
+    openModal(`<h2>${esc(p.name)}</h2>
+      <form class="stack" data-form="edit-person" data-pid="${p.id}" style="margin-top:12px">
+        <label class="field" style="margin:0"><span>Nome</span><input name="name" value="${esc(p.name)}" required maxlength="40" autocomplete="off"></label>
+        ${grad ? '<p class="hint">Si laurea 🎓: si può solo rinominare.</p>' : ''}
+        <div class="btn-row end">
+          ${!grad ? `<button type="button" class="btn ghost danger" data-action="del-person" data-pid="${p.id}">Elimina</button>` : ''}
+          <button class="btn">Salva</button>
+        </div>
+      </form>`);
+  },
+  'del-person'(d) {
+    const p = P(d.pid);
+    ask(`Eliminare ${esc(p.name)}?`, 'Verrà tolto da tutti i regali, insieme ai suoi voti e pagamenti segnati.', 'Elimina', () => commit(() => removePerson(d.pid)));
+  },
+
+  demo() {
+    if (ONLINE) return;
+    ask('Caricare i dati di esempio?', 'Sostituisce tutto quello che c’è ora con dati finti, utili per vedere come funziona l’app.', 'Carica esempio', () => {
+      db = demoData(); setMe(null); Local.save(db); location.hash = '#/'; render(); whoModal('Dati di esempio caricati. Scegli chi impersonare:');
+    });
+  },
+  reset() {
+    if (ONLINE) return;
+    ask('Azzerare tutto?', 'Proposte, partecipanti e pagamenti verranno cancellati. Restano solo i 5 regali vuoti.', 'Azzera', () => {
+      db = seed(); setMe(null); Local.save(db); location.hash = '#/'; render(); whoModal();
+    });
+  },
+  'copy-link'() { copyText(shareLink()); },
+};
+
+const forms = {
+  'add-proposal'(fd, f) {
+    const v = readProposal(fd);
+    if (!v) return;
+    commit(() => {
+      giftOf(f.dataset.gift).proposals.push({ id: uid(), ...v, by: me, at: Date.now(), votes: [] });
+      ui.addOpen[f.dataset.gift] = false;
+    });
+    toast('Proposta aggiunta 💡');
+  },
+  'edit-prop'(fd, f) {
+    const v = readProposal(fd);
+    if (!v) return;
+    commit(() => Object.assign(propOf(f.dataset.gift, f.dataset.prop), v));
+    closeModal();
+    toast('Proposta aggiornata');
+  },
+  'add-external'(fd, f) {
+    const name = clean(fd.get('name'));
+    if (!name) return;
+    const g = giftOf(f.dataset.gift);
+    const existing = findByName(name);
+    if (existing && existing.id === g.honoreeId) { toast('È il festeggiato 😄'); return; }
+    if (existing && g.participants.includes(existing.id)) { toast(`${existing.name} partecipa già`); return; }
+    f.reset();
+    const newId = uid();
+    commit(() => {
+      let p = findByName(name);
+      if (!p) { p = { id: newId, name, external: true }; db.people.push(p); }
+      const gg = giftOf(f.dataset.gift);
+      if (!gg.participants.includes(p.id)) gg.participants.push(p.id);
+    });
+    toast(`${name} aggiunto a questo regalo`);
+  },
+  'new-me'(fd) {
+    const name = clean(fd.get('name'));
+    if (!name) return;
+    let p = findByName(name);
+    if (!p) {
+      p = { id: uid(), name, external: !fd.get('group') };
+      const np = p;
+      ui.pending.add(np.id);
+      commit(() => {
+        if (findByName(np.name)) return;
+        db.people.push({ ...np });
+        if (!np.external) db.gifts.forEach(g => g.participants.push(np.id));
+      });
+    }
+    setMe(p.id);
+    closeModal();
+    render();
+    toast(p.external ? `Ciao ${p.name}! Entra in un regalo e premi “Partecipo”` : `Ciao ${p.name}! Ti abbiamo messo in tutti i regali`);
+  },
+  'add-person'(fd) {
+    const name = clean(fd.get('name'));
+    if (!name) return;
+    if (findByName(name)) { toast(`${name} c’è già`); return; }
+    const p = { id: uid(), name, external: false }, all = !!fd.get('all');
+    commit(() => {
+      if (findByName(name)) return;
+      db.people.push({ ...p });
+      if (all) db.gifts.forEach(g => g.participants.push(p.id));
+    });
+    closeModal();
+    toast(`${name} aggiunto al gruppo`);
+  },
+  'edit-person'(fd, f) {
+    const name = clean(fd.get('name'));
+    if (!name) return;
+    const other = findByName(name);
+    if (other && other.id !== f.dataset.pid) { toast(`${name} c’è già`); return; }
+    commit(() => { P(f.dataset.pid).name = name; });
+    closeModal();
+  },
+};
+
+const changes = {
+  cost(el) {
+    const raw = el.value.trim(), v = parseEuro(raw);
+    if (raw && v == null) { toast('Costo non valido (es. 120 o 120,50)'); render(); return; }
+    commit(() => { giftOf(el.dataset.gift).payment.cost = raw ? v : null; });
+  },
+  payer(el) { commit(() => { giftOf(el.dataset.gift).payment.payerId = el.value || null; }); },
+  details(el) { commit(() => { giftOf(el.dataset.gift).payment.details = el.value.trim().slice(0, 120); }); },
+};
+
+/* =========================================================
+   Eventi e rendering
+   ========================================================= */
+document.addEventListener('click', e => {
+  if (e.target === $modal) { closeModal(); return; }
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  if (el.tagName === 'BUTTON') e.preventDefault();
+  actions[el.dataset.action]?.(el.dataset, el);
+});
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  forms[f.dataset.form]?.(new FormData(f), f);
+});
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-change]');
+  if (el) changes[el.dataset.change]?.(el);
+});
+document.addEventListener('input', e => {
+  if (e.target.name !== 'cost') return;
+  const out = e.target.form?.querySelector('[data-perhead]');
+  if (!out) return;
+  const n = +out.dataset.n, c = parseEuro(e.target.value);
+  out.textContent = c != null && n ? `= ${eur(perHead(c, n))} a testa (${n} persone)` : '';
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$modal.hidden) closeModal();
+  if (e.key === 'Enter' && e.target.matches('input[data-change]')) e.target.blur();
+});
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+
+// Chiave per ritrovare un campo dopo un nuovo rendering (bozze non ancora inviate).
+function draftKey(el) {
+  if (el.dataset.change) return `c|${el.dataset.change}|${el.dataset.gift || ''}`;
+  const f = el.form;
+  return f && f.dataset.form ? `f|${f.dataset.form}|${f.dataset.gift || ''}|${el.name}` : null;
+}
+
+// keep = true quando arriva una modifica da un altro dispositivo:
+// non si perde quello che si sta scrivendo.
+function render({ keep = false } = {}) {
+  if (!db) return;
+  // se "io" sono stato eliminato dimentico l'identità (ma non se mi sto appena aggiungendo)
+  if (me && P(me)) ui.pending.delete(me);
+  else if (me && !ui.pending.has(me)) setMe(null);
+  const saved = {};
+  let focus = null;
+  if (keep) {
+    const active = document.activeElement;
+    $app.querySelectorAll('input, textarea').forEach(el => {
+      const k = draftKey(el);
+      if (!k) return;
+      if (el === active) focus = { k, s: el.selectionStart, e: el.selectionEnd };
+      if (!el.dataset.change || el === active) saved[k] = el.value;   // i campi già salvati si aggiornano dal server
+    });
+  }
+  const m = location.hash.match(/^#\/regalo\/([\w-]+)/);
+  const g = m && giftOf(m[1]);
+  $app.innerHTML = topbar() + `<main class="wrap">${g ? viewGift(g) : viewHome()}</main>`;
+  if (keep) {
+    $app.querySelectorAll('input, textarea').forEach(el => {
+      const k = draftKey(el);
+      if (k && k in saved && el.value !== saved[k]) {
+        el.value = saved[k];
+        if (el.name === 'cost') el.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      if (focus && k === focus.k) {
+        el.focus();
+        try { el.setSelectionRange(focus.s, focus.e); } catch {}
+      }
+    });
+  }
+}
+
+function renderMessage(icon, title, text) {
+  $app.innerHTML = `<main class="wrap"><div class="secret-screen"><div class="big">${icon}</div><h1>${title}</h1>${text ? `<p>${text}</p>` : ''}</div></main>`;
+}
+
+const WELCOME = 'Benvenuto! Scegli il tuo nome (serve per votare e segnare chi partecipa).';
+
+if (!ONLINE) {
+  db = Local.load() || seed();
+  Local.save(db);
+  Local.watch(data => { db = data; render({ keep: true }); });
+  render();
+  if (!me) whoModal(WELCOME);
+} else if (!code) {
+  renderMessage('🔗', 'Manca il codice del gruppo', 'Apri l’app dal link condiviso nel gruppo WhatsApp (quello che finisce con <b>?g=…</b>).');
+} else if (!window.firebase) {
+  renderMessage('📡', 'Sei offline', 'Non riesco a caricare l’app: controlla la connessione e ricarica la pagina.');
+} else {
+  renderMessage('⏳', 'Caricamento…', '');
+  Remote.start(code, data => {
+    const first = !db;
+    db = data;
+    render({ keep: !first });
+    if (first && !me) whoModal(WELCOME);
+  }, err => {
+    console.error(err);
+    if (!db) renderMessage('⚠️', 'Non riesco a collegarmi al database', esc(err.message || String(err)));
+    else toast('⚠️ Connessione persa, riprovo…');
+  });
+}
+})();
+</script>
+</body>
+</html>

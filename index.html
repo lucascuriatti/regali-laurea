@@ -343,8 +343,16 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
    Configurazione
    ========================================================= */
 // Configurazione Firebase (dalla console: Impostazioni progetto → Le tue app).
-// Se resta null l'app funziona in "bozza locale" (dati solo in questo browser).
-const FIREBASE_CONFIG = null;
+// Se è null l'app funziona in "bozza locale" (dati solo in questo browser).
+// Questi valori sono pubblici per natura: la protezione la fanno le regole Firestore.
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyDfJcs_gI3ezEyhesxZIwpz-TiyuxhbUSc',
+  authDomain: 'regali-laurea.firebaseapp.com',
+  projectId: 'regali-laurea',
+  storageBucket: 'regali-laurea.firebasestorage.app',
+  messagingSenderId: '62158710722',
+  appId: '1:62158710722:web:8938652187ab0c4ee2985b',
+};
 const ONLINE = !!FIREBASE_CONFIG;
 
 const KEY = 'regali-laurea:v1';

@@ -1239,7 +1239,7 @@ async function downloadCrosswordPdf(g) {
     return { fs, numW, lineH: fs * PT * 1.25, items: list.map(e => ({ num: e.num, lines: doc.splitTextToSize(clueText(e), colW - numW) })) };
   };
   const heightOf = c => (c.fs + 1) * PT * 1.25 + 4 + c.items.reduce((s, it) => s + it.lines.length * c.lineH + c.fs * PT * 0.55, 0);
-  let fs = 16, A, D;
+  let fs = 18, A, D;
   for (; fs > 11; fs--) {
     A = prep(L.across, fs); D = prep(L.down, fs);
     if (Math.max(heightOf(A), heightOf(D)) <= bottom - startY) break;

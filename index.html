@@ -1182,69 +1182,96 @@ async function downloadCrosswordPdf(g) {
   let JsPDF;
   try { JsPDF = await loadJsPdf(); } catch { toast('⚠️ Non riesco a creare il PDF: controlla la connessione'); return; }
   const name = nameOf(g.honoreeId);
-  const doc = new JsPDF({ unit: 'mm', format: 'a4' });
-  const PW = 210, PH = 297, M = 15;
+  const PT = 0.3528;                                   // millimetri in un punto tipografico
+  const M = 14, TOP = 32;                              // margine e spazio per il titolo
+  const A4 = { p: [210, 297], l: [297, 210] };
+  // lato della casella: lo schema riempie la pagina (al massimo 2 cm a casella)
+  const cellFor = o => Math.min(20, (A4[o][0] - 2 * M) / L.w, (A4[o][1] - TOP - M) / L.h);
+  // gli schemi larghi e bassi vengono più grandi sul foglio in orizzontale
+  const gridO = cellFor('l') > cellFor('p') * 1.08 ? 'l' : 'p';
+  const doc = new JsPDF({ unit: 'mm', format: 'a4', orientation: gridO });
   doc.setLineHeightFactor(1.25);
   doc.setProperties({ title: pdfText(`Cruciverba di laurea - ${name}`) });
-  const goto = page => { while (doc.getNumberOfPages() < page) doc.addPage(); doc.setPage(page); };
 
-  const grid = (top, maxH, solution) => {
-    const cs = Math.min(10, (PW - 2 * M) / L.w, maxH / L.h);
-    const left = (PW - cs * L.w) / 2;
-    doc.setDrawColor(40);
-    doc.setLineWidth(0.3);
+  const heading = (title, sub, W) => {
+    doc.setTextColor(0); doc.setFont('helvetica', 'bold'); doc.setFontSize(22);
+    doc.text(pdfText(title), W / 2, 17, { align: 'center' });
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(110);
+    doc.text(pdfText(sub), W / 2, 24, { align: 'center' });
+    doc.setTextColor(0);
+  };
+
+  // Schema su una pagina intera, centrato nello spazio sotto il titolo
+  const gridPage = solution => {
+    const [W, H] = A4[gridO], cs = cellFor(gridO);
+    const left = (W - cs * L.w) / 2, top = TOP + (H - TOP - M - cs * L.h) / 2;
+    const nf = Math.min(11, Math.max(5, cs * 0.62)), lf = cs * 1.9;
+    doc.setDrawColor(30); doc.setLineWidth(cs > 11 ? 0.45 : 0.3);
     for (const c of L.cells) {
       const x = left + c.x * cs, y = top + c.y * cs;
       doc.rect(x, y, cs, cs);
       if (c.num) {
-        doc.setFont('helvetica', 'normal'); doc.setFontSize(Math.max(4.5, cs * 0.85)); doc.setTextColor(90);
-        doc.text(String(c.num), x + 0.5, y + cs * 0.22 + 0.6);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(nf); doc.setTextColor(90);
+        doc.text(String(c.num), x + 0.7, y + 0.6 + nf * PT * 0.75);
         doc.setTextColor(0);
       }
       if (solution) {
-        doc.setFont('helvetica', 'bold'); doc.setFontSize(cs * 1.7);
-        doc.text(c.ch, x + cs / 2, y + cs * 0.8, { align: 'center' });
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(lf);
+        doc.text(c.ch, x + cs / 2, y + cs * 0.56 + lf * PT * 0.36, { align: 'center' });
       }
     }
-    return top + cs * L.h;
   };
 
-  // Pagina 1: schema vuoto + definizioni
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(22);
-  doc.text(pdfText(`Il cruciverba di ${name}`), PW / 2, 24, { align: 'center' });
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(110);
-  doc.text('Buona laurea!', PW / 2, 31, { align: 'center' });
-  doc.setTextColor(0);
-  const nClues = L.across.length + L.down.length;
-  const gridBottom = grid(40, nClues > 24 ? 125 : 155, false);
+  // Pagina 1: solo lo schema
+  heading(`Il cruciverba di ${name}`, 'Buona laurea!', A4[gridO][0]);
+  gridPage(false);
 
-  const colW = (PW - 2 * M - 10) / 2;
-  const lineH = 10 * 1.25 / 2.835;   // 10pt con interlinea 1.25, in mm
-  const column = (title, list, x) => {
-    let page = 1, y = gridBottom + 12;
-    if (y > PH - M - 25) { page = 2; y = M + 8; }
+  // Pagina 2: solo le definizioni, col carattere più grande che ci sta
+  doc.addPage('a4', 'p');
+  const cluePage = doc.getNumberOfPages();
+  heading('Definizioni', `Il cruciverba di ${name}`, 210);
+  const gap = 10, colW = (210 - 2 * M - gap) / 2, startY = TOP + 6, bottom = 297 - M;
+  const clueText = e => pdfText(`${e.clue}${e.pattern ? ` (${e.pattern})` : ''}`);
+  const prep = (list, fs) => {
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(fs);
+    const numW = doc.getTextWidth('00.') + 1.6;
+    doc.setFont('helvetica', 'normal');
+    return { fs, numW, lineH: fs * PT * 1.25, items: list.map(e => ({ num: e.num, lines: doc.splitTextToSize(clueText(e), colW - numW) })) };
+  };
+  const heightOf = c => (c.fs + 1) * PT * 1.25 + 4 + c.items.reduce((s, it) => s + it.lines.length * c.lineH + c.fs * PT * 0.55, 0);
+  let fs = 16, A, D;
+  for (; fs > 11; fs--) {
+    A = prep(L.across, fs); D = prep(L.down, fs);
+    if (Math.max(heightOf(A), heightOf(D)) <= bottom - startY) break;
+  }
+  A = prep(L.across, fs); D = prep(L.down, fs);
+  const goto = page => { while (doc.getNumberOfPages() < page) doc.addPage('a4', 'p'); doc.setPage(page); };
+  const column = (title, c, x) => {
+    let page = cluePage, y = startY;
     goto(page);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(c.fs + 1);
     doc.text(title, x, y);
-    y += 7;
-    for (const e of list) {
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
-      const lines = doc.splitTextToSize(pdfText(`${e.num}. ${e.clue}${e.pattern ? ` (${e.pattern})` : ''}`), colW);
-      const hh = lines.length * lineH;
-      if (y + hh > PH - M) { page++; goto(page); y = M + 8; }
-      doc.text(lines, x, y);
-      y += hh + 1.6;
+    doc.setLineWidth(0.3); doc.setDrawColor(150);
+    doc.line(x, y + 2, x + colW, y + 2);
+    y += 4 + (c.fs + 1) * PT * 1.25;
+    for (const it of c.items) {
+      const hh = it.lines.length * c.lineH;
+      if (y + hh - c.lineH > bottom) { page++; goto(page); y = M + 8; }
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(c.fs);
+      doc.text(`${it.num}.`, x, y);
+      doc.setFont('helvetica', 'normal');
+      doc.text(it.lines, x + c.numW, y);
+      y += hh + c.fs * PT * 0.55;
     }
   };
-  column('ORIZZONTALI', L.across, M);
-  column('VERTICALI', L.down, M + colW + 10);
+  column('ORIZZONTALI', A, M);
+  column('VERTICALI', D, M + colW + gap);
 
-  // Ultima pagina: soluzioni
+  // Ultima pagina: le soluzioni
   goto(doc.getNumberOfPages());
-  doc.addPage();
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(16);
-  doc.text('Soluzioni', PW / 2, 22, { align: 'center' });
-  grid(32, PH - 32 - M, true);
+  doc.addPage('a4', gridO);
+  heading('Soluzioni', `Il cruciverba di ${name}`, A4[gridO][0]);
+  gridPage(true);
 
   doc.save(`cruciverba-${slug(name)}.pdf`);
   toast('PDF scaricato 📄');
